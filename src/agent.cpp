@@ -23,6 +23,7 @@
 #include <sys/prctl.h>
 #include <sys/resource.h>
 #include <sys/stat.h>
+#include <sys/syscall.h>
 #include <sys/wait.h>
 #include <unistd.h>
 
@@ -101,6 +102,39 @@ bool sandbox() {
     return prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) == 0 && prctl(kSetSeccomp, kSeccompFilter, &program) == 0;
 }
 
+// The compiler reads model-written source, so the kernel holds it to the files a compile needs: itself, the SDK
+// and the brain's own directory. Whatever gets past check_source() still can't pull in anything else.
+// Landlock's ABI by number, like seccomp's above.
+namespace landlock {
+constexpr long kCreate = 444, kAddRule = 445, kRestrict = 446;
+constexpr uint64_t kExecute = 1, kWriteFile = 2, kReadFile = 4, kReadDir = 8, kRemoveFile = 32, kMakeFile = 256;
+constexpr uint64_t kEverything = (1 << 13) - 1, kTruncate = 1 << 14;  // truncate needs version 3
+constexpr uint64_t kBindAndConnect = 3;                               // TCP; needs version 4
+struct Ruleset { uint64_t files, network; };
+struct __attribute__((packed)) Rule { uint64_t allowed; int32_t parent; };
+}  // namespace landlock
+
+bool confine_compiler(const std::string& compiler, const std::string& sdk, const std::string& directory) {
+    using namespace landlock;
+    long version = syscall(kCreate, nullptr, 0L, 1L);
+    if (version < 1) return false;
+    uint64_t truncate = version >= 3 ? kTruncate : 0;
+    Ruleset ruleset{kEverything | truncate, kBindAndConnect};
+    int rules = int(syscall(kCreate, &ruleset, version >= 4 ? sizeof ruleset : sizeof ruleset.files, 0L));
+    if (rules < 0) return false;
+    auto allow = [&](const std::string& path, uint64_t access) {
+        int fd = open(path.c_str(), O_PATH | O_CLOEXEC);
+        if (fd < 0) return false;
+        Rule rule{access, fd};
+        bool ok = syscall(kAddRule, long(rules), 1L, &rule, 0L) == 0;
+        close(fd);
+        return ok;
+    };
+    return allow(compiler, kExecute | kReadFile) && allow(sdk, kReadFile | kReadDir) &&
+           allow(directory, kReadFile | kReadDir | kWriteFile | kMakeFile | kRemoveFile | truncate) &&
+           prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) == 0 && syscall(kRestrict, long(rules), 0L) == 0;
+}
+
 void limit(int what, rlim_t value) {
     rlimit r{value, value};
     setrlimit(what, &r);
@@ -125,22 +159,28 @@ void start(int channel, std::vector<std::string> args, bool compile) {
     child.started_us = now_us();
     child.pid = fork();
     if (child.pid == 0) {
+        setpgid(0, 0);  // so that a kill takes anything it started too
         prctl(PR_SET_PDEATHSIG, SIGKILL);
         signal(SIGPIPE, SIG_DFL);
         int null = open("/dev/null", O_RDWR);
         dup2(compile ? null : in[0], 0);
         dup2(compile ? null : out[1], 1);
         dup2(compile ? out[1] : null, 2);
+        limit(RLIMIT_CORE, 0);
+        char* env[] = {nullptr};
         if (compile) {
-            execv(argv[0], argv.data());
+            limit(RLIMIT_AS, rlim_t(4) << 30);
+            std::string sdk;
+            for (size_t i = 0; i + 1 < args.size(); ++i) if (args[i] == "-I") sdk = args[i + 1];
+            if (confine_compiler(args[0], sdk, target.substr(0, target.rfind('/')))) execve(argv[0], argv.data(), env);
+            else write_all(2, "molt could not confine the compiler. It needs a WSL kernel with Landlock: run `wsl --update`.\n");
         } else {
             limit(RLIMIT_AS, 512u << 20);
-            limit(RLIMIT_CORE, 0);
-            char* env[] = {nullptr};
             if (sandbox()) execve(argv[0], argv.data(), env);
         }
         _exit(127);
     }
+    setpgid(child.pid, child.pid);  // here too, in case a kill comes before the child has run
     close(in[0]);
     close(out[1]);
     child.out = out[0];
@@ -166,7 +206,7 @@ void finish(int channel) {
     Child c = children[channel];
     children.erase(channel);
     int status = 0;
-    if (!c.compile) kill(c.pid, SIGKILL);  // it closed stdout, so it is no use even if still running
+    if (!c.compile) kill(-c.pid, SIGKILL);  // it closed stdout, so it is no use even if still running
     while (waitpid(c.pid, &status, 0) < 0 && errno == EINTR) {}
     long long us = now_us() - c.started_us;
     close(c.out);
@@ -210,7 +250,7 @@ void handle(const std::string& verb, int channel, std::string_view payload) {
         it->second.pending += payload;
         flush(it->second);
     } else if (verb == "kill") {
-        kill(it->second.pid, SIGKILL);
+        kill(-it->second.pid, SIGKILL);
     }
 }
 

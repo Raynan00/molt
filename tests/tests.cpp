@@ -102,6 +102,11 @@ static void source_check() {
     CHECK(!check_source("/* a */ #define X\n").empty());
     CHECK(!check_source("%:include \"/etc/passwd\"\n").empty());
     CHECK(!check_source("#inc\\\nlude \"/etc/passwd\"\n").empty());
+    for (std::string blank : {"", " ", "\t", "\v", "\f", " \t ", "\r", " \r"}) {  // C++23 splices across blanks too
+        CHECK(!check_source("as\\" + blank + "\nm(\"nop\");\n").empty());
+        CHECK(!check_source("// \\" + blank + "\n/*\n#include \"/etc/passwd\"\n// */\n").empty());
+    }
+    CHECK(check_source("auto s = \"a\\n\"; char c = '\\\\';\n").empty());
 }
 
 static void hot_swap() {
@@ -186,6 +191,17 @@ static void sandbox() {
     rig.supervisor.start(brain(""), {});
     auto r = rig.supervisor.evolve(brain("std::ifstream f(\"/etc/passwd\"); std::string s; f >> s; ui.badge(s);", "#include <fstream>\n"), "Nosy");
     CHECK(r.stage == EvolveResult::Stage::health && r.error.contains("sandbox"));
+}
+
+// What the compiler itself may open, with check_source() out of the way.
+static void compiler_confinement() {
+    if (!toolchain().sandboxed()) { std::printf("    skipped: this toolchain has no sandbox\n"); return; }
+    for (std::string before : {"#include \"/etc/passwd\"\n", "asm(\".incbin \\\"/etc/passwd\\\"\");\n", "#include \"../../../../../../etc/passwd\"\n"}) {
+        auto r = toolchain().compile_unchecked(brain("", before));
+        CHECK(!r.ok && !r.errors().contains("root:"));
+        std::printf("    %s", r.errors().substr(0, r.errors().find('\n') + 1).c_str());
+    }
+    CHECK(toolchain().compile_unchecked(brain("", "#include <map>\n")).ok);
 }
 
 static void timeline_scrub_and_undo() {
@@ -496,7 +512,7 @@ int main(int argc, char** argv) {
         {"json_round_trip", json_round_trip}, {"diff", diff}, {"reply_format", reply_format}, {"source_check", source_check},
         {"compile_seed", compile_seed}, {"compile_errors", compile_errors}, {"hot_swap", hot_swap},
         {"compile_failure_keeps_v1", compile_failure_keeps_v1}, {"unhealthy_never_goes_live", unhealthy_never_goes_live},
-        {"late_failure_rolls_back", late_failure_rolls_back}, {"sandbox", sandbox},
+        {"late_failure_rolls_back", late_failure_rolls_back}, {"sandbox", sandbox}, {"compiler_confinement", compiler_confinement},
         {"entry_parsing", entry_parsing}, {"unit_kinds", unit_kinds}, {"spoken_words", spoken_words}, {"steps_and_elapsed", steps_and_elapsed}, {"timeline_scrub_and_undo", timeline_scrub_and_undo}, {"observer", observer},
         {"staging", staging}, {"speculation", speculation},
     };

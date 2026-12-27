@@ -44,6 +44,7 @@ public:
     virtual ~Toolchain() = default;
 
     CompileResult compile(const std::string& source);  // blocks; safe from any thread
+    CompileResult compile_unchecked(const std::string& source) { return run_compiler(source); }  // skips check_source(); for tests
     // Callbacks run on a toolchain thread and may arrive before spawn() returns. Once the BrainProcess is
     // destroyed none is running or will run, so don't destroy it while holding a lock a callback takes.
     virtual std::unique_ptr<BrainProcess> spawn(const std::string& binary, OnData on_data, OnExit on_exit) = 0;

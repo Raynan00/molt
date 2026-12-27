@@ -42,7 +42,10 @@ std::string check_source(std::string_view s) {
     // Rejecting splices, digraphs and raw strings keeps this small lexer in step with a real one.
     for (size_t i = 0; i < s.size(); ++i) {
         if (s[i] == '\n') ++line;
-        if (s[i] == '\\' && i + 1 < s.size() && (s[i + 1] == '\n' || s[i + 1] == '\r')) return error("line continuations are not allowed here");
+        if (s[i] != '\\') continue;
+        // C++23 joins the lines even with blanks between the backslash and the end of the line.
+        size_t next = s.find_first_not_of(" \t\v\f", i + 1);
+        if (next != s.npos && (s[next] == '\n' || s[next] == '\r')) return error("line continuations are not allowed here");
     }
     line = 1;
     for (size_t i = 0; i < s.size();) {
