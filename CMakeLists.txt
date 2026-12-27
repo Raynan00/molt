@@ -1,0 +1,58 @@
+cmake_minimum_required(VERSION 3.24)
+project(molt CXX RC)
+
+if(NOT WIN32)
+  message(FATAL_ERROR "The molt host is a Windows library. Brains are compiled separately, by FTLC.")
+endif()
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_MSVC_RUNTIME_LIBRARY MultiThreaded)  # one .exe, nothing to install
+add_compile_definitions(UNICODE _UNICODE _CRT_SECURE_NO_WARNINGS)
+add_compile_options(/utf-8 /permissive- /W4 /EHsc)
+if(CMAKE_CXX_COMPILER_ID STREQUAL Clang)
+  add_compile_options(-Wno-missing-field-initializers -Wno-missing-designated-field-initializers)
+endif()
+
+# molt_embed(<target> <header> <namespace> name=file...)
+function(molt_embed target header namespace)
+  set(out "${CMAKE_CURRENT_BINARY_DIR}/${target}_embed/${header}")
+  set(depends)
+  set(files)
+  foreach(entry IN LISTS ARGN)
+    string(REGEX MATCH "^([^=]+)=(.+)$" _ "${entry}")
+    set(path "${CMAKE_CURRENT_SOURCE_DIR}/${CMAKE_MATCH_2}")
+    list(APPEND depends "${path}")
+    list(APPEND files "${CMAKE_MATCH_1}=${path}")
+  endforeach()
+  list(JOIN files "|" files)
+  add_custom_command(OUTPUT "${out}"
+    COMMAND ${CMAKE_COMMAND} "-DOUT=${out}" "-DNAMESPACE=${namespace}" "-DFILES=${files}" -P "${PROJECT_SOURCE_DIR}/cmake/embed.cmake"
+    DEPENDS ${depends} "${PROJECT_SOURCE_DIR}/cmake/embed.cmake" VERBATIM)
+  target_sources(${target} PRIVATE "${out}")
+  target_include_directories(${target} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/${target}_embed")
+endfunction()
+
+add_library(molt STATIC
+  src/compiler.cpp src/host.cpp src/json.cpp src/llm.cpp src/observer.cpp src/process.cpp src/timeline.cpp src/toolchain.cpp)
+target_include_directories(molt PUBLIC include)
+target_link_libraries(molt PRIVATE winhttp)
+molt_embed(molt embedded.hpp molt::embedded sdk=include/molt/sdk.hpp agent=src/agent.cpp evolve_prompt=prompts/evolve.md)
+
+option(MOLT_TESTS "Build the tests" ${PROJECT_IS_TOP_LEVEL})
+if(MOLT_TESTS)
+  enable_testing()
+  add_executable(molt_tests tests/tests.cpp)
+  target_link_libraries(molt_tests PRIVATE molt)
+  target_include_directories(molt_tests PRIVATE src)
+  target_compile_definitions(molt_tests PRIVATE MOLT_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+  add_test(NAME molt COMMAND molt_tests)
+  add_executable(molt_eval eval/eval.cpp)
+  target_link_libraries(molt_eval PRIVATE molt)
+endif()
+
+option(MOLT_EXAMPLES "Build the examples" ${PROJECT_IS_TOP_LEVEL})
+if(MOLT_EXAMPLES AND EXISTS "${PROJECT_SOURCE_DIR}/examples/desk/CMakeLists.txt")
+  add_subdirectory(examples/desk)
+endif()

@@ -1,0 +1,243 @@
+Workout, then timers on the same page (run 1)
+  look at "...bench press - 10 r": 1.7 s, cancelled
+  look at "...bench press - 10 reps, 3 sets
+": 4.6 s, Sets
+  ok: Sets, 0.1 s after the last key
+    card       Sets
+    stat       Sets done: 0 / 10  3 entries
+    steps      bench press - 10 rep: 0  3
+    steps      squats - 8 rep: 0  4
+    steps      bench press - 12 rep: 0  3
+  look at "...squats - 8 reps, 4 sets": 0.9 s, NO_OP
+  ok: left alone
+  look at "...25m dee": 1.0 s, NO_OP
+  look at "...25m deep work
+": 3.3 s, Focus
+  ok: Focus, 0.8 s after the last key
+    card       Sets
+    stat       Sets done: 0 / 14  4 entries
+    steps      bench press - 10 rep: 0  3
+    steps      squats - 8 rep: 0  4
+    steps      bench press - 12 rep: 0  3
+    steps      squats - 8 rep: 0  4
+    card       Focus
+    timer      deep work: 25:00
+    timer      gaming: 30:00
+  6 looks
+  look at "...30 mins gaming": 0.0 s, cancelled
+
+Lifting with weights (run 1)
+  look at "...bench 60k": 0.8 s, NO_OP
+  look at "...bench 60kg 3x10
+": 5.2 s, Lifting
+  ok: Lifting, 0.1 s after the last key
+    card       Lifting
+    stat       Volume: 5,300 kg  3 lifts
+    table        bench  3,300 kg  | squat  2,000 kg  | 
+    steps      bench: 0  3
+    steps      squat: 0  5
+    steps      bench: 0  3
+    timer      Rest: 1:30
+  2 looks
+
+One block of time (run 1)
+  look at "...25m deep": 3.9 s, Focus
+  ok: Focus, 3.2 s after the last key
+    card       Focus
+    timer      deep work: 25:00
+  1 looks
+
+Several blocks of time (run 1)
+  look at "...25m deep": 3.8 s, Focus
+  ok: Focus, 0.1 s after the last key
+    card       Focus
+    timer      deep work: 25:00
+    timer      gaming: 30:00
+    timer      walk: 15:00
+  2 looks
+  look at "...15 min walk": 0.0 s, cancelled
+
+Spending in two currencies (run 1)
+  look at "...groceries 28k": 1.6 s, NO_OP
+  look at "...uber 4.5k": 4.2 s, Spending
+  ok: Spending, 2.1 s after the last key
+    card       Spending
+    stat       Total: 32,500  2 entries
+    progress   groceries - 28,000: 86%
+    progress   uber - 4,500: 14%
+    stat       Other: $12  1 entry
+  3 looks
+  look at "...netflix $12": 0.0 s, cancelled
+
+Body weight (run 1)
+  look at "...weight 82.4k": 0.3 s, cancelled
+  look at "...weight 82.4kg
+": 3.5 s, Weight
+  ok: Weight, 0.1 s after the last key
+    card       Weight
+    stat       Latest: 81.2 kg  3 entries
+    stat       Change: -1.2 kg
+    sparkline    82.400000  81.900000  81.200000  
+    stat       Lowest: 81.2 kg
+  2 looks
+
+Book ratings (run 1)
+  look at "...Dune 5/5
+": 0.8 s, NO_OP
+  look at "...Neuromancer 4/5
+": 3.4 s, Ratings
+  ok: Ratings, 1.2 s after the last key
+    card       Ratings
+    stat       Average: 80%  3 entries
+    sparkline    1.000000  0.800000  0.600000  
+    progress   Best 100%: 100%
+  2 looks
+
+Dates (run 1)
+  look at "...flight to tokyo 2027-01-14
+": 4.5 s, Countdown
+  ok: Countdown, 1.6 s after the last key
+    card       Countdown
+    stat       dentist: 10 days  2 entries
+    progress   dentist - 10 d: 50%
+    progress   flight to tokyo - 19 d: 5%
+  1 looks
+
+Prose (run 1)
+  look at "...call mum about the w": 1.1 s, NO_OP
+  look at "...call mum about the weekend, she wanted t": 1.1 s, NO_OP
+  look at "...call mum about the weekend, she wanted to know about trains": 1.3 s, NO_OP
+  ok: left alone
+  3 looks
+
+A stray number (run 1)
+  look at "...shopping
+": 0.8 s, NO_OP
+  look at "...not sure about 3 o": 0.9 s, NO_OP
+  look at "...not sure about 3 of them": 0.9 s, NO_OP
+  ok: left alone
+  3 looks
+
+Workout, then timers on the same page (run 2)
+  look at "...bench press - 10 r": 1.8 s, cancelled
+  look at "...bench press - 10 reps, 3 sets
+": 4.5 s, Sets
+  ok: Sets, 0.1 s after the last key
+    card       Sets
+    stat       Total reps: 98 rep  3 entries
+    steps      bench press: 0  3
+    steps      squats: 0  4
+    steps      bench press: 0  3
+    progress   Sets done: 0%
+  look at "...squats - 8 reps, 4 sets": 0.7 s, NO_OP
+  ok: left alone
+  look at "...25m dee": 1.0 s, NO_OP
+  look at "...25m deep work
+": 3.5 s, Focus
+  ok: Focus, 1.2 s after the last key
+    card       Sets
+    stat       Total reps: 130 rep  4 entries
+    steps      bench press: 0  3
+    steps      squats: 0  4
+    steps      bench press: 0  3
+    steps      squats: 0  4
+    progress   Sets done: 0%
+    card       Focus
+    timer      deep work: 25:00
+    timer      gaming: 30:00
+  6 looks
+  look at "...30 mins gaming": 0.0 s, cancelled
+
+Lifting with weights (run 2)
+  look at "...bench 60k": 0.9 s, NO_OP
+  look at "...bench 60kg 3x10
+": 5.6 s, Lifts
+  ok: Lifts, 0.6 s after the last key
+    card       Lifts
+    stat       Volume: 5,300 kg  3 lifts
+    steps      bench: 0  3
+    steps      squat: 0  5
+    steps      bench: 0  3
+    progress   bench - 3,300 kg: 100%
+    progress   squat - 2,000 kg: 61%
+  2 looks
+
+One block of time (run 2)
+  look at "...25m deep": 3.6 s, Focus
+  ok: Focus, 2.7 s after the last key
+    card       Focus
+    timer      deep work: 25:00
+  1 looks
+
+Several blocks of time (run 2)
+  look at "...25m deep": 3.5 s, Focus
+  ok: Focus, 0.1 s after the last key
+    card       Focus
+    timer      deep work: 25:00
+    timer      gaming: 30:00
+    timer      walk: 15:00
+  2 looks
+  look at "...15 min walk": 0.0 s, cancelled
+
+Spending in two currencies (run 2)
+  look at "...groceries 28k": 1.6 s, NO_OP
+  look at "...uber 4.5": 3.4 s, Spending
+  ok: Spending, 1.2 s after the last key
+    card       Spending
+    stat       Total: 32,500  2 entries
+    progress   groceries - 28,000: 86%
+    progress   uber - 4,500: 14%
+    stat       Total: $12  1 entry
+  3 looks
+  look at "...netflix $12": 0.0 s, cancelled
+
+Body weight (run 2)
+  look at "...weight 82.4k": 0.3 s, cancelled
+  look at "...weight 82.4kg
+": 3.2 s, Weight
+  ok: Weight, 0.1 s after the last key
+    card       Weight
+    stat       Latest: 81.2 kg  3 entries
+    stat       Change: -1.2 kg
+    sparkline    82.400000  81.900000  81.200000  
+  2 looks
+
+Book ratings (run 2)
+  look at "...Dune 5/5
+": 1.1 s, NO_OP
+  look at "...Neuromancer 4/5
+": 3.9 s, Ratings
+  ok: Ratings, 1.6 s after the last key
+    card       Ratings
+    stat       Average: 4 / 5  3 entries
+    progress   Share of top score: 80%
+    sparkline    1.000000  0.800000  0.600000  
+    stat       Best: 100%
+    stat       Lowest: 60%
+  2 looks
+
+Dates (run 2)
+  look at "...flight to tokyo 2027-01-14
+": 4.5 s, Dates
+  ok: Dates, 1.5 s after the last key
+    card       Dates
+    stat       dentist: 10 days  2 entries
+    table        flight to tokyo  19 days  | 
+  1 looks
+
+Prose (run 2)
+  look at "...call mum about the w": 0.9 s, NO_OP
+  look at "...call mum about the weekend, she wanted t": 0.8 s, NO_OP
+  look at "...call mum about the weekend, she wanted to know about trains": 0.9 s, NO_OP
+  ok: left alone
+  3 looks
+
+A stray number (run 2)
+  look at "...shopping
+": 0.8 s, NO_OP
+  look at "...not sure about 3 o": 1.4 s, NO_OP
+  look at "...not sure about 3 of them": 1.2 s, NO_OP
+  ok: left alone
+  3 looks
+
+18 of 18 cards appeared, 7 of them by the time typing stopped; 0 unwanted; 50 looks; wait after the last key 1.2 s median, 3.2 s at worst.

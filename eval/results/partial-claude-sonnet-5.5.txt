@@ -1,0 +1,541 @@
+Lifts (run 1)
+  > Bench press 80kg 3x8
+  | SEEN: strength sets with weight and sets x reps x1 -> none
+  | DOING: logging a lifting set, still to do; sets are tapped off as done
+  | PRESS: steps for the sets of each exercise, and a rest timer between sets
+  | SHOW: total volume (weight x sets x reps) per unit, then the sets to tap, then a rest timer
+  | NEEDS: {n, "x"} sets count; weight may be missing
+  ok in 6.0 s: Lifting
+    card       Lifting
+    stat       Volume: 1,920 kg  1 entry
+    steps      Bench press: 0  3
+    timer      Rest: 1:30
+  > Bench press 80kg 3x8
+  > Pull ups 3x10
+  > Rest 90 sec
+  | SEEN: lifts with sets x reps x2 -> Lifting card; rest time x1 -> extends Lifting
+  | The rest line gives the length for the rest timer, which the Lifting card currently fixes at 90 seconds. I'm extending the card with that figure. The existing elements keep their order, ids and lengths, so a running timer carries on. I add a badge for the rest and a stat for the total rest across the sets. Rest only counts as a figure when a line carries a time unit and no "x" unit.
+  | SEEN: lifts with sets x reps x2 -> Lifting card; rest 90 sec x1 -> extends Lifting
+  | DOING: working through sets, resting between them; still to do
+  | PRESS: the existing rest timer, 90 s, unchanged
+  | SHOW: badge with the rest from the notes, and a stat for the rest time taken so far, moving with the timer
+  | NEEDS: {n, "x"}; the weight, the reps and the rest may be missing
+  MISS in 6.9 s: Rest
+    card       Lifting
+    stat       Volume: 1,920 kg  2 entries
+    steps      Bench press: 0  3
+    steps      Pull ups: 0  3
+    timer      Rest: 1:30
+    stat       Rested: 0.00 s
+    badge      Rest 90 sec
+
+Fuel (run 1)
+  > Shell 42 L $68
+  | SEEN: fuel fill-ups with litres and price x1 -> none
+  | DOING: logging fuel purchases as they happen; already done when written
+  | PRESS: nothing, there is no wait and nothing left to do
+  | SHOW: total spent per currency from {n, "$"} units, then price per litre from litres and cost on the same line, then spending bars per station
+  | NEEDS: {n, "$"} money; litres may be missing
+  ok in 4.9 s: Fuel
+    card       Fuel
+    stat       Spent: $68  1 entry
+    stat       Per litre: $1.62
+  > Shell 42 L $68
+  > BP 35 L
+  ok in 1.1 s: left alone
+    card       Fuel
+    stat       Spent: $68  1 entry
+    stat       Per litre: $1.62
+
+Runs (run 1)
+  > Ran 5 km in 27 min
+  | SEEN: runs with distance and time x1 -> none
+  | DOING: logging a finished run; already done, since "Ran" says so
+  | PRESS: nothing, the run is over and no wait follows
+  | SHOW: pace as minutes per km from {n, "km"} and {n, "min"} on the same line, the latest first, then the total distance and a line of paces
+  | NEEDS: {n, "km"}; the time in min may be missing
+  attempt failed: brain.cpp:30:2: error: expected ';'
+    help: add ';' here
+
+  | SEEN: run with distance and time x1 -> none
+  | DOING: logging a run they have finished; the word "Ran" says it is done
+  | PRESS: nothing, there is no wait and nothing left to do
+  | SHOW: total of {n, "km"}, then the latest pace and the average pace from {n, "km"} and {n, "min"} on the same line, then the line of paces
+  | NEEDS: {n, "km"}; the time may be missing
+  ok in 9.6 s, second try: Runs
+    card       Runs
+    stat       Distance: 5 km  1 entry
+    stat       Latest pace: 5.4 min/km
+    stat       Average pace: 5.4 min/km
+  > Ran 5 km in 27 min
+  > Ran 8 km
+  ok in 0.8 s: left alone
+    card       Runs
+    stat       Distance: 13 km  2 entries
+    stat       Latest pace: 5.4 min/km
+    stat       Average pace: 5.4 min/km
+
+Lifts (run 2)
+  > Bench press 80kg 3x8
+  | SEEN: lifting sets with weight and sets x reps x1 -> none
+  | DOING: working through a lift, sets still to do (3x8 is the plan); rest between sets is a wait
+  | PRESS: steps for the sets of each exercise, plus a rest timer of 90 seconds
+  | SHOW: total volume (weight x sets x reps) per weight unit, then the heaviest lift
+  | NEEDS: {n, "x"} sets; the weight may be missing
+  ok in 5.7 s: Lifting
+    card       Lifting
+    stat       Volume: 1,920 kg  1 entry
+    stat       Heaviest: 80 kg
+    steps      Bench press: 0  3
+    timer      Rest: 1:30
+  > Bench press 80kg 3x8
+  > Pull ups 3x10
+  > Rest 90 sec
+  ok in 1.3 s: left alone
+    card       Lifting
+    stat       Volume: 1,920 kg  2 entries
+    stat       Heaviest: 80 kg
+    steps      Bench press: 0  3
+    steps      Pull ups: 0  3
+    timer      Rest: 1:30
+
+Fuel (run 2)
+  > Shell 42 L $68
+  | SEEN: fuel fill-ups with litres and price x1 -> none
+  | DOING: logging fuel fill-ups; already done when written
+  | PRESS: nothing, there is no wait and nothing to tick off
+  | SHOW: total of {n, "$"} on lines that also have litres, price per litre from {42, "l"} and {68, "$"}, then bars of spend per station
+  | NEEDS: {n, "l"}; the money figure may be missing
+  ok in 5.2 s: Fuel
+    card       Fuel
+    stat       Spent: $68  1 entry
+    badge      42 l
+    stat       Per litre: $1.62
+  > Shell 42 L $68
+  > BP 35 L
+  ok in 0.9 s: left alone
+    card       Fuel
+    stat       Spent: $68  2 entries
+    badge      77 l
+    stat       Per litre: $0.88
+
+Runs (run 2)
+  > Ran 5 km in 27 min
+  | SEEN: runs with distance and time x1 -> none
+  | DOING: logging a finished run; done, since "Ran" is past tense
+  | PRESS: nothing, the run is already over and no wait follows
+  | SHOW: pace as minutes per km from {n, "km"} and {n, "min"} on the same line, then the latest run's distance, then total distance
+  | NEEDS: {n, "km"}; the minutes may be missing
+  ok in 4.9 s: Runs
+    card       Runs
+    stat       Average pace: 5.4 min/km  1 entry
+    stat       Distance: 5 km
+  > Ran 5 km in 27 min
+  > Ran 8 km
+  ok in 1.0 s: left alone
+    card       Runs
+    stat       Average pace: 5.4 min/km  2 entries
+    stat       Distance: 13 km
+
+Lifts (run 3)
+  > Bench press 80kg 3x8
+  | SEEN: strength sets with weight and sets x reps x1 -> none
+  | DOING: lifting now; the sets are still to do
+  | PRESS: steps to tap off each set, one per exercise, with the count of sets from the "x" figure
+  | SHOW: total volume (weight x sets x reps) per unit, then the heaviest lift
+  | NEEDS: {n, "x"}; the weight and the reps may be missing
+  ok in 6.0 s: Lifting
+    card       Lifting
+    stat       Volume: 1,920 kg  3 sets
+    steps      Bench press: 0  3
+    progress   Sets done: 0%
+    stat       Heaviest: 80 kg  Bench press
+  > Bench press 80kg 3x8
+  > Pull ups 3x10
+  > Rest 90 sec
+  | SEEN: lifts with sets x reps x2 -> Lifting card; rest length x1 -> none
+  | DOING: lifting between sets; "Rest 90 sec" is a length of time still to do, so a wait to start
+  | PRESS: timer of 90 sec, named after the rest
+  | SHOW: timer only, from the time number in <entries>
+  | NEEDS: {n, "sec"} (a time unit); nothing else
+  MISS in 3.7 s: Rest
+    card       Lifting
+    stat       Volume: 1,920 kg  6 sets
+    steps      Bench press: 0  3
+    steps      Pull ups: 0  3
+    progress   Sets done: 0%
+    stat       Heaviest: 80 kg  Bench press
+    card       Rest
+    timer      Rest: 1:30
+
+Fuel (run 3)
+  > Shell 42 L $68
+  | SEEN: fuel fill-ups with litres and price x1 -> none
+  | DOING: logging fuel purchases as they happen; already done when written
+  | PRESS: nothing, no wait and nothing left to do
+  | SHOW: total spent per currency, then price per litre from {n, "l"} and {n, "$"} on the same line, then bars of spend per station
+  | NEEDS: {n, "l"}; the price may be missing
+  ok in 4.7 s: Fuel
+    card       Fuel
+    stat       Spent: $68  1 entry
+    stat       Per litre: $1.62  latest $1.62
+  > Shell 42 L $68
+  > BP 35 L
+  ok in 0.9 s: left alone
+    card       Fuel
+    stat       Spent: $68  2 entries
+    stat       Per litre: $1.62  latest $1.62
+
+Runs (run 3)
+  > Ran 5 km in 27 min
+  | SEEN: runs with distance and time x1 -> none
+  | DOING: logging a finished run; done, since "Ran" is past tense
+  | PRESS: nothing, the run is already finished and there is no wait
+  | SHOW: latest pace as min per km from {n, "km"} and {n, "min"}, then total distance, then a line of paces
+  | NEEDS: {n, "km"}; the time in min may be missing
+  ok in 4.0 s: Runs
+    card       Runs
+    stat       Distance: 5 km  1 entry
+    stat       Average pace: 5.4 min/km
+    stat       Latest pace: 5.4 min/km
+  > Ran 5 km in 27 min
+  > Ran 8 km
+  ok in 1.0 s: left alone
+    card       Runs
+    stat       Distance: 13 km  2 entries
+    stat       Average pace: 5.4 min/km
+    stat       Latest pace: 5.4 min/km
+
+Lifts (run 4)
+  > Bench press 80kg 3x8
+  | SEEN: strength sets with weight and sets x reps x1 -> none
+  | DOING: lifting now; sets are still to do, rest between them
+  | PRESS: steps to tap off the sets for each exercise, plus a rest timer of 90 seconds
+  | SHOW: total volume (weight x sets x reps) per weight unit, then per-exercise steps
+  | NEEDS: {n, "x"} sets count; weight may be missing
+  ok in 5.7 s: Lifting
+    card       Lifting
+    stat       Volume: 1,920 kg  1 lift
+    steps      Bench press: 0  3
+    timer      Rest: 1:30
+    progress   Bench press - 1,920 kg: 100%
+  > Bench press 80kg 3x8
+  > Pull ups 3x10
+  > Rest 90 sec
+  | SEEN: lifts with sets x reps x2 -> Lifting card; rest time x1 -> extends Lifting
+  | DOING: lifting sets, with 90 sec rest between them; still to do
+  | PRESS: the Rest timer, already 90 s, which should follow the noted rest length
+  | SHOW: keep the card as it is, with the rest length as a badge and the time spent resting as a stat
+  | NEEDS: {90, "sec"}, taken from the last time entry; nothing else
+  MISS in 6.8 s: Lifting
+    card       Lifting
+    stat       Volume: 1,920 kg  2 lifts
+    steps      Bench press: 0  3
+    steps      Pull ups: 0  3
+    timer      Rest: 1:30
+    progress   Bench press - 1,920 kg: 100%
+    stat       Resting: 0.00 s  time on rest timer
+    badge      90 sec
+
+Fuel (run 4)
+  > Shell 42 L $68
+  | SEEN: fuel fill-ups with litres and cost x1 -> none
+  | DOING: logging fuel purchases as they happen; already done when written
+  | PRESS: nothing, there is no wait and nothing left to do
+  | SHOW: total spent per currency from {n, "$"}, price per litre from {n, "l"} with {n, "$"}, then bars of spend per station
+  | NEEDS: {n, "$"}; the litres may be missing
+  ok in 5.0 s: Fuel
+    card       Fuel
+    stat       Spent: $68  1 entry
+    stat       Per litre: $1.62  42 l
+  > Shell 42 L $68
+  > BP 35 L
+  ok in 1.0 s: left alone
+    card       Fuel
+    stat       Spent: $68  1 entry
+    stat       Per litre: $1.62  42 l
+
+Runs (run 4)
+  > Ran 5 km in 27 min
+  | SEEN: runs with distance and time x1 -> none
+  | DOING: logging a finished run; already done, since "Ran" says so
+  | PRESS: nothing, the run is over and there is no wait
+  | SHOW: pace as minutes per km from {n, "km"} and {n, "min"}, then total distance, then the line of paces
+  | NEEDS: {n, "km"}; {n, "min"} may be missing
+  ok in 4.4 s: Runs
+    card       Runs
+    stat       Average pace: 5.4 min/km  1 entry
+    stat       Distance: 5 km
+    stat       Best pace: 5.4 min/km
+  > Ran 5 km in 27 min
+  > Ran 8 km
+  ok in 1.0 s: left alone
+    card       Runs
+    stat       Average pace: 5.4 min/km  2 entries
+    stat       Distance: 13 km
+    stat       Best pace: 5.4 min/km
+
+Lifts (run 5)
+  > Bench press 80kg 3x8
+  | SEEN: lifting sets with weight and sets x reps x1 -> none
+  | DOING: working through a lifting session; sets are still to do
+  | PRESS: steps to tap off each set, one row per exercise, plus a rest timer between sets
+  | SHOW: total volume (weight x sets x reps) per unit, then the exercises by volume
+  | NEEDS: {n, "x"} sets with a reps number after it; the weight may be missing
+  ok in 5.4 s: Lifting
+    card       Lifting
+    stat       Volume: 1,920 kg  1 entry
+    timer      Rest: 1:30
+    steps      Bench press: 0  3
+    progress   Bench press - 1,920 kg: 100%
+  > Bench press 80kg 3x8
+  > Pull ups 3x10
+  > Rest 90 sec
+  ok in 1.1 s: left alone
+    card       Lifting
+    stat       Volume: 1,920 kg  2 entries
+    timer      Rest: 1:30
+    steps      Bench press: 0  3
+    steps      Pull ups: 0  3
+    progress   Bench press - 1,920 kg: 100%
+
+Fuel (run 5)
+  > Shell 42 L $68
+  | SEEN: fuel fill-ups with litres and cost x1 -> none
+  | DOING: logging fuel purchases; already done when written
+  | PRESS: nothing, no wait and nothing left to do
+  | SHOW: total spent per currency, then price per litre from {n, "l"} and {n, "$"} on the same line, then bars per station
+  | NEEDS: {n, "l"}; the cost may be missing
+  ok in 4.7 s: Fuel
+    card       Fuel
+    stat       Spent: $68  1 entry
+    stat       Per litre: $1.62/l
+    stat       Volume: 42 l
+    progress   Shell - $68: 100%
+  > Shell 42 L $68
+  > BP 35 L
+  ok in 0.8 s: left alone
+    card       Fuel
+    stat       Spent: $68  2 entries
+    stat       Per litre: $0.88/l
+    stat       Volume: 77 l
+    progress   Shell - $68: 100%
+
+Runs (run 5)
+  > Ran 5 km in 27 min
+  | SEEN: runs with distance and time x1 -> none
+  | DOING: logging a finished run; already done, the word "Ran" says so
+  | PRESS: nothing, the run is over and there is no wait
+  | SHOW: latest pace as minutes per km from {n, "km"} and {n, "min"}, best pace so far, the pace line over runs, total distance
+  | NEEDS: {n, "km"}; the time in min may be missing
+  ok in 3.9 s: Runs
+    card       Runs
+    stat       Latest pace: 5.4 min/km  1 entry
+    stat       Best pace: 5.4 min/km
+    stat       Distance: 5 km
+  > Ran 5 km in 27 min
+  > Ran 8 km
+  ok in 0.9 s: left alone
+    card       Runs
+    stat       Latest pace: 5.4 min/km  2 entries
+    stat       Best pace: 5.4 min/km
+    stat       Distance: 13 km
+
+Lifts (run 6)
+  > Bench press 80kg 3x8
+  | SEEN: strength sets with weight and sets x reps x1 -> none
+  | DOING: lifting now; sets are still to do, with a rest between each one
+  | PRESS: steps to tap off each set, and a rest timer of 90 s between sets
+  | SHOW: total volume (weight x sets x reps) per unit, then the heaviest lifts as a bar each
+  | NEEDS: {n, "x"} sets count; weight, reps may be missing
+  ok in 5.7 s: Lifting
+    card       Lifting
+    stat       Volume: 1,920 kg  1 lift
+    timer      Rest: 1:30
+    steps      Bench press: 0  3
+    progress   Bench press - 1,920 kg: 100%
+  > Bench press 80kg 3x8
+  > Pull ups 3x10
+  > Rest 90 sec
+  ok in 1.0 s: left alone
+    card       Lifting
+    stat       Volume: 1,920 kg  2 lifts
+    timer      Rest: 1:30
+    steps      Bench press: 0  3
+    steps      Pull ups: 0  3
+    progress   Bench press - 1,920 kg: 100%
+
+Fuel (run 6)
+  > Shell 42 L $68
+  | SEEN: fuel fill-ups with litres and cost x1 -> none
+  | DOING: logging fuel purchases as they happen; already done when they write it
+  | PRESS: nothing, no wait and nothing left to do
+  | SHOW: total spent per currency, then price per litre from the latest line, then the cost bars per station
+  | NEEDS: {n, "$"} money; litres may be missing
+  ok in 4.7 s: Fuel
+    card       Fuel
+    stat       Spent: $68  1 entry
+    stat       Per litre: $1.62  latest
+    badge      42 L
+  > Shell 42 L $68
+  > BP 35 L
+  ok in 1.1 s: left alone
+    card       Fuel
+    stat       Spent: $68  1 entry
+    stat       Per litre: $1.62  latest
+    badge      42 L
+
+Runs (run 6)
+  > Ran 5 km in 27 min
+  | SEEN: runs with distance and time x1 -> none
+  | DOING: logging a finished run; already done, the word "Ran" says so
+  | PRESS: nothing, there is no wait and nothing left to do
+  | SHOW: latest pace as min per km from {n, "km"} and {n, "min"} on the same line, then the pace line over runs, then the total distance
+  | NEEDS: {n, "km"}; the minutes may be missing
+  ok in 3.5 s: Running
+    card       Running
+    stat       Latest pace: 5.4 min/km  1 entry
+    stat       Distance: 5 km
+  > Ran 5 km in 27 min
+  > Ran 8 km
+  ok in 0.9 s: left alone
+    card       Running
+    stat       Latest pace: 5.4 min/km  2 entries
+    stat       Distance: 13 km
+
+Lifts (run 7)
+  > Bench press 80kg 3x8
+  | SEEN: strength sets with weight and sets x reps x1 -> none
+  | DOING: working through a lifting session; sets are still to do
+  | PRESS: steps to tap off the sets of each exercise
+  | SHOW: total volume (weight x sets x reps) per unit, then a steps row per exercise
+  | NEEDS: {n, "x"} sets count; weight and reps may be missing
+  ok in 5.3 s: Lifting
+    card       Lifting
+    stat       Sets: 3  1 entry
+    stat       Volume: 1,920 kg
+    progress   Bench press - 1,920 kg: 100%
+    steps      Bench press: 0  3
+  > Bench press 80kg 3x8
+  > Pull ups 3x10
+  > Rest 90 sec
+  | SEEN: lifts with sets x reps x2 -> Lifting card; rest time x1 -> none
+  | DOING: lifting between sets; the rest is a wait still to do
+  | PRESS: a timer for the rest, 90 sec
+  | SHOW: one timer per rest entry, named by its unit's time
+  | NEEDS: {n, "sec"} or any time unit; nothing else
+  MISS in 3.5 s: Rest
+    card       Lifting
+    stat       Sets: 6  2 entries
+    stat       Volume: 1,920 kg
+    progress   Bench press - 1,920 kg: 100%
+    steps      Bench press: 0  3
+    steps      Pull ups: 0  3
+    card       Rest
+    timer      Rest 90 sec: 1:30
+
+Fuel (run 7)
+  > Shell 42 L $68
+  | SEEN: fuel fill-ups with litres and price x1 -> none
+  | DOING: logging fuel purchases as they happen; already done when written
+  | PRESS: nothing, no wait and nothing left to do
+  | SHOW: total spent per currency, then price per litre from {n, "l"} and {n, "$"} on the same line, then the latest fill-up
+  | NEEDS: {n, "l"}; the money figure may be missing
+  ok in 5.0 s: Fuel
+    card       Fuel
+    stat       Spent: $68  1 fill-up
+    stat       Average per litre: $1.62/l
+    stat       Latest per litre: $1.62/l
+    stat       Volume: 42 l
+  > Shell 42 L $68
+  > BP 35 L
+  ok in 0.9 s: left alone
+    card       Fuel
+    stat       Spent: $68  2 fill-ups
+    stat       Average per litre: $0.88/l
+    stat       Latest per litre: $1.62/l
+    stat       Volume: 77 l
+
+Runs (run 7)
+  > Ran 5 km in 27 min
+  | SEEN: runs with distance and time x1 -> none
+  | DOING: logging a finished run; done, since the line says "Ran"
+  | PRESS: nothing, the run is already done and nothing is left to do
+  | SHOW: pace as min per km from {n, "km"} and {n, "min"}, then the total distance, then a line of paces
+  | NEEDS: {n, "km"}; time in min may be missing
+  ok in 4.4 s: Runs
+    card       Runs
+    stat       Distance: 5 km  1 entry
+    stat       Average pace: 5.4 min/km
+    stat       Best pace: 5.4 min/km
+  > Ran 5 km in 27 min
+  > Ran 8 km
+  ok in 0.9 s: left alone
+    card       Runs
+    stat       Distance: 13 km  2 entries
+    stat       Average pace: 5.4 min/km
+    stat       Best pace: 5.4 min/km
+
+Lifts (run 8)
+  > Bench press 80kg 3x8
+  | SEEN: strength sets with weight and sets x reps x1 -> none
+  | DOING: lifting now; sets are still to do, with a rest between each
+  | PRESS: steps for the sets of each exercise, and a rest timer of 90 seconds
+  | SHOW: total volume (weight x sets x reps) per weight unit, then the heaviest weight
+  | NEEDS: {n, "x"} sets with a reps number; weight may be missing
+  ok in 6.3 s: Lifting
+    card       Lifting
+    stat       Volume: 1,920 kg  1 exercise
+    stat       Heaviest: 80 kg
+    steps      Bench press: 0  3
+    timer      Rest: 1:30
+    table        Bench press  1,920 kg  | 
+  > Bench press 80kg 3x8
+  > Pull ups 3x10
+  > Rest 90 sec
+  ok in 1.5 s: left alone
+    card       Lifting
+    stat       Volume: 1,920 kg  2 exercises
+    stat       Heaviest: 80 kg
+    steps      Bench press: 0  3
+    steps      Pull ups: 0  3
+    timer      Rest: 1:30
+    table        Bench press  1,920 kg  | 
+
+Fuel (run 8)
+  > Shell 42 L $68
+  | SEEN: fuel fill-ups with litres and cost x1 -> none
+  | DOING: logging fuel purchases as they happen; already done when written
+  | PRESS: nothing, there is no wait and nothing left to do
+  | SHOW: total spent per currency from {n, "$"}, then price per litre from {42, "l"} and {68, "$"}, then bars of spend per station
+  | NEEDS: {n, "$"}; litres may be missing
+  ok in 4.7 s: Fuel
+    card       Fuel
+    stat       Spent: $68  1 entry
+    stat       Per litre: $1.62
+  > Shell 42 L $68
+  > BP 35 L
+  ok in 0.9 s: left alone
+    card       Fuel
+    stat       Spent: $68  1 entry
+    stat       Per litre: $1.62
+
+Runs (run 8)
+  > Ran 5 km in 27 min
+  | SEEN: runs with distance and time x1 -> none
+  | DOING: logging a finished run; already done, with "Ran"
+  | PRESS: nothing, the run is over and there is no wait or task left
+  | SHOW: pace from {n, "km"} and {n, "min"} on the same line, then total distance, then the latest pace line
+  | NEEDS: {n, "km"}; time may be missing
+  ok in 3.9 s: Runs
+    card       Runs
+    stat       Average pace: 5.4 min/km  1 entry
+    stat       Distance: 5 km
+  > Ran 5 km in 27 min
+  > Ran 8 km
+  ok in 0.8 s: left alone
+    card       Runs
+    stat       Average pace: 5.4 min/km  2 entries
+    stat       Distance: 13 km
+
+44 of 48 as expected, 1 of them on the second try; cards took 5.0 s median, 9.6 s at worst.

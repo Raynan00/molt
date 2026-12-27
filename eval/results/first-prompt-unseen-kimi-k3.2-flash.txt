@@ -1,0 +1,447 @@
+
+Baby feeds (run 1)
+  > fed 120ml 6:40
+  > fed 90ml 9:55
+  > fed 140ml 13:10
+  ok in 3.1 s: Feeds
+    card       Feeds
+    stat       Total: 350 ml  3 feeds
+    stat       Average: 116.67 ml
+    stat       Latest: 140 ml
+
+Guitar practice (run 1)
+  > practised scales 15 min
+  > practised barre chords 20 min
+  > practised scales 25 min
+  ok in 2.5 s: Practice
+    card       Practice
+    stat       Total: 60 min  3 sessions
+    progress   practised scales - 40 min: 67%
+    progress   practised barre chords - 20 min: 33%
+
+Fuel (run 1)
+  > filled 38L $61 at 45210 km
+  > filled 41L $66 at 45780 km
+  > filled 36L $57 at 46290 km
+  ok in 3.8 s: Fuel
+    card       Fuel
+    stat       Average: 7.13 L/100 km  2 stretches
+    sparkline    7.192982  7.058824  
+    stat       Fuel: 115 l
+    stat       Spent: $184
+
+Freelance hours (run 1)
+  > acme 3.5h homepage
+  > birch 2h invoices
+  > acme 1.5h bug fixes
+  ok in 2.6 s: Hours
+    card       Hours
+    stat       Total: 7 h  3 entries
+    progress   acme homepage - 3.5 h: 50%
+    progress   birch invoices - 2 h: 29%
+    progress   acme bug fixes - 1.5 h: 21%
+
+Coffee recipes (run 1)
+  > ethiopia 18g in 36g out 28s sour
+  > ethiopia 18g in 38g out 32s better
+  > ethiopia 18g in 40g out 35s great
+  ok in 4.0 s: Espresso
+    card       Espresso
+    stat       Latest ratio: 1:2.22  3 shots
+    sparkline    28.000000  32.000000  35.000000  
+    stat       Average ratio: 1:2.11
+
+Things in the oven (run 1)
+  > bread 45 min at 220C
+  > potatoes 60 min at 200C
+  ok in 1.9 s: Cooking
+    timer      bread at: 45:00
+    timer      potatoes at: 60:00
+
+Blood pressure (run 1)
+  > bp 128/84
+  > bp 124/82
+  > bp 121/79
+  ok in 2.8 s: Blood pressure
+    card       Blood pressure
+    stat       Latest: 121/79  3 readings
+    stat       Average: 124.33/81.67
+    sparkline    128.000000  124.000000  121.000000  
+
+Runs (run 1)
+  > ran 5km 27:40
+  > ran 5km 26:55
+  > ran 8km 45:10
+  ok in 2.7 s: Runs
+    card       Running
+    stat       Average pace: 5:32 /km  18 km total
+    sparkline    5.000000  5.000000  8.000000  
+
+Card game scores (run 1)
+  > sam 45
+  > priya 60
+  > sam 30
+  > priya 25
+  ok in 3.0 s: Totals
+    card       Totals
+    stat       Total: 160  4 entries
+    progress   priya - 85: 53%
+    progress   sam - 75: 47%
+
+Seedlings (run 1)
+  > tomato 4cm
+  > basil 2cm
+  > tomato 7cm
+  > basil 3cm
+  ok in 3.3 s: Growth
+    card       Growth
+    stat       Latest: 3 cm  4 measurements
+    sparkline    4.000000  2.000000  7.000000  3.000000  
+    stat       tomato: 11 cm
+    stat       basil: 5 cm
+
+Packing (run 1)
+  > [ ] passport
+  > [ ] charger
+  > [ ] rain jacket
+  ok in 2.8 s: Packing
+    card       Packing
+    stat       Packed: 0 of 3
+    check      passport: 0
+    check      charger: 0
+    check      rain jacket: 0
+
+Exam dates, then study time (run 1)
+  > biology exam 2027-01-12
+  > chemistry exam 2027-01-19
+  ok in 2.9 s: Exams
+    card       Exams
+    stat       Next exam: biology exam  17 days left
+    table        biology exam  17 days  | chemistry exam  24 days  | 
+  > biology exam 2027-01-12
+  > chemistry exam 2027-01-19
+  > 40 min biology revision
+  ok in 1.8 s: Revision
+    card       Exams
+    stat       Next exam: biology exam  17 days left
+    table        biology exam  17 days  | chemistry exam  24 days  | 
+    card       Revision
+    timer      biology revision: 40:00
+
+A poem (run 1)
+  > the tide went out at noon
+  > and took the little boats
+  ok in 1.0 s: left alone
+
+An address and a phone number (run 1)
+  > 14 Harbour Street, flat 3
+  > 0161 496 0000
+  ok in 1.2 s: left alone
+
+Meeting notes (run 1)
+  > talked about the launch with the design team
+  > they want 2 more weeks, probably fine
+  > follow up on thursday
+  ok in 1.1 s: left alone
+
+Baby feeds (run 2)
+  > fed 120ml 6:40
+  > fed 90ml 9:55
+  > fed 140ml 13:10
+  ok in 2.7 s: Feeding
+    card       Feeding
+    stat       Total: 350 ml  3 feeds
+    stat       Average: 116.67 ml
+    sparkline    120.000000  90.000000  140.000000  
+
+Guitar practice (run 2)
+  > practised scales 15 min
+  > practised barre chords 20 min
+  > practised scales 25 min
+  ok in 3.4 s: Practice
+    card       Practice
+    stat       Practised: 60 min  3 sessions
+    progress   practised scales - 40 min: 67%
+    timer      practised scales: 40:00
+    progress   practised barre chords - 20 min: 33%
+    timer      practised barre chords: 20:00
+
+Fuel (run 2)
+  > filled 38L $61 at 45210 km
+  > filled 41L $66 at 45780 km
+  > filled 36L $57 at 46290 km
+  ok in 3.3 s: Fuel
+    card       Fuel
+    stat       Consumption: 7.13 L/100km  3 fills
+    sparkline    7.192982  7.058824  
+    stat       Average fill: $61.33
+
+Freelance hours (run 2)
+  > acme 3.5h homepage
+  > birch 2h invoices
+  > acme 1.5h bug fixes
+  ok in 4.3 s: Hours
+    card       Hours
+    stat       Total: 7 h  3 entries
+    progress   acme homepage - 3.5 h: 50%
+    progress   birch invoices - 2 h: 29%
+    progress   acme bug fixes - 1.5 h: 21%
+    timer      acme homepage: 210:00
+    timer      birch invoices: 120:00
+    timer      acme bug fixes: 90:00
+
+Coffee recipes (run 2)
+  > ethiopia 18g in 36g out 28s sour
+  > ethiopia 18g in 38g out 32s better
+  > ethiopia 18g in 40g out 35s great
+  ok in 3.2 s: Shots
+    card       Shots
+    stat       Ratio: 2.11  3 shots
+    sparkline    2.000000  2.111111  2.222222  
+    stat       Best: 2.22
+    timer      Next shot: 0:30
+
+Things in the oven (run 2)
+  > bread 45 min at 220C
+  > potatoes 60 min at 200C
+  ok in 2.2 s: Baking
+    card       Baking
+    timer      bread: 45:00
+    timer      potatoes: 60:00
+
+Blood pressure (run 2)
+  > bp 128/84
+  > bp 124/82
+  > bp 121/79
+  ok in 2.9 s: Blood pressure
+    card       Blood pressure
+    stat       Average: 124.33/81.67  3 readings
+    sparkline    128.000000  124.000000  121.000000  
+    stat       Since first: -7/-5
+
+Runs (run 2)
+  > ran 5km 27:40
+  > ran 5km 26:55
+  > ran 8km 45:10
+  ok in 3.2 s: Running
+    card       Running
+    stat       Average pace: 5:32/km  18 km total
+    sparkline    5.533333  5.383333  5.645833  
+    stat       Runs: 3
+
+Card game scores (run 2)
+  > sam 45
+  > priya 60
+  > sam 30
+  > priya 25
+  ok in 2.6 s: Amounts
+    card       Amounts
+    stat       Total: 160  4 entries
+    progress   priya - 85: 53%
+    progress   sam - 75: 47%
+
+Seedlings (run 2)
+  > tomato 4cm
+  > basil 2cm
+  > tomato 7cm
+  > basil 3cm
+  ok in 3.6 s: Growth
+    card       Growth
+    stat       Tomato: 7 cm  up 3 cm
+    progress   basil - 3 cm: 43%
+    progress   tomato - 7 cm: 100%
+
+Packing (run 2)
+  > [ ] passport
+  > [ ] charger
+  > [ ] rain jacket
+  ok in 2.5 s: Packing
+    card       Packing
+    check      passport: 0
+    check      charger: 0
+    check      rain jacket: 0
+    stat       Packed: 0 of 3
+
+Exam dates, then study time (run 2)
+  > biology exam 2027-01-12
+  > chemistry exam 2027-01-19
+  ok in 2.8 s: Exams
+    card       Exams
+    stat       Next exam: 17 days  biology exam
+    table        biology exam  17 days  | chemistry exam  24 days  | 
+  > biology exam 2027-01-12
+  > chemistry exam 2027-01-19
+  > 40 min biology revision
+  ok in 1.9 s: Revision
+    card       Exams
+    stat       Next exam: 17 days  biology exam
+    table        biology exam  17 days  | chemistry exam  24 days  | 
+    timer      biology revision: 40:00
+
+A poem (run 2)
+  > the tide went out at noon
+  > and took the little boats
+  ok in 0.9 s: left alone
+
+An address and a phone number (run 2)
+  > 14 Harbour Street, flat 3
+  > 0161 496 0000
+  ok in 1.3 s: left alone
+
+Meeting notes (run 2)
+  > talked about the launch with the design team
+  > they want 2 more weeks, probably fine
+  > follow up on thursday
+  ok in 1.3 s: left alone
+
+Baby feeds (run 3)
+  > fed 120ml 6:40
+  > fed 90ml 9:55
+  > fed 140ml 13:10
+  ok in 3.0 s: Feeds
+    card       Feeds
+    stat       Total: 350 ml  3 feeds
+    stat       Average: 116.67 ml
+    sparkline    120.000000  90.000000  140.000000  
+
+Guitar practice (run 3)
+  > practised scales 15 min
+  > practised barre chords 20 min
+  > practised scales 25 min
+  ok in 3.5 s: Practice
+    card       Practice
+    stat       Total practice: 60 min  3 entries
+    progress   practised scales - 40: 67%
+    progress   practised barre chords - 20: 33%
+
+Fuel (run 3)
+  > filled 38L $61 at 45210 km
+  > filled 41L $66 at 45780 km
+  > filled 36L $57 at 46290 km
+  ok in 3.9 s: Fuel
+    card       Fuel
+    stat       Consumption: 7.06 l/100km  latest
+    stat       Average: 7.13 l/100km  2 intervals
+    sparkline    7.192982  7.058824  
+    stat       Cost per km: $0.11  latest
+
+Freelance hours (run 3)
+  > acme 3.5h homepage
+  > birch 2h invoices
+  > acme 1.5h bug fixes
+  ok in 3.2 s: Hours
+    card       Hours
+    stat       Total: 7 h  3 entries
+    progress   acme homepage - 3.5 h: 50%
+    progress   birch invoices - 2 h: 29%
+    progress   acme bug fixes - 1.5 h: 21%
+
+Coffee recipes (run 3)
+  > ethiopia 18g in 36g out 28s sour
+  > ethiopia 18g in 38g out 32s better
+  > ethiopia 18g in 40g out 35s great
+  ok in 4.0 s: Shots
+    card       Espresso
+    stat       Latest ratio: 1:2.22  Last shot
+    stat       Average: 1:2.11  3 shots
+    sparkline    2.000000  2.111111  2.222222  
+    stat       Latest time: 35 s
+
+Things in the oven (run 3)
+  > bread 45 min at 220C
+  > potatoes 60 min at 200C
+  ok in 2.6 s: Oven
+    card       Oven
+    stat       Total time: 105 min  2 items
+    timer      bread at at 220 C: 45:00
+    timer      potatoes at at 200 C: 60:00
+
+Blood pressure (run 3)
+  > bp 128/84
+  > bp 124/82
+  > bp 121/79
+  ok in 3.0 s: Blood pressure
+    card       Blood pressure
+    stat       Average: 124.33/81.67  3 readings
+    sparkline    128.000000  124.000000  121.000000  
+    stat       Latest: 121/79  Change -7/-5
+
+Runs (run 3)
+  > ran 5km 27:40
+  > ran 5km 26:55
+  > ran 8km 45:10
+  ok in 2.7 s: Runs
+    card       Running
+    stat       Distance: 18 km  3 runs
+    stat       Average pace: 5:32 /km
+    sparkline    1660.000000  1615.000000  2710.000000  
+
+Card game scores (run 3)
+  > sam 45
+  > priya 60
+  > sam 30
+  > priya 25
+  ok in 3.6 s: Scores
+    card       Scores
+    stat       priya: 85  leading of 4 entries
+    progress   priya - 85: 100%
+    progress   sam - 75: 88%
+
+Seedlings (run 3)
+  > tomato 4cm
+  > basil 2cm
+  > tomato 7cm
+  > basil 3cm
+  ok in 2.8 s: Growth
+    card       Growth
+    stat       Total: 16 cm  4 measurements
+    progress   tomato - 11 cm: 69%
+    progress   basil - 5 cm: 31%
+
+Packing (run 3)
+  > [ ] passport
+  > [ ] charger
+  > [ ] rain jacket
+  ok in 2.1 s: Packing
+    card       Packing
+    check       passport: 0
+    check       charger: 0
+    check       rain jacket: 0
+    stat       Unpacked: 3  3 items
+
+Exam dates, then study time (run 3)
+  > biology exam 2027-01-12
+  > chemistry exam 2027-01-19
+  ok in 2.6 s: Exams
+    card       Exams
+    stat       biology exam: 17 days  until exam
+    stat       biology exam: 17 days
+    stat       chemistry exam: 24 days
+  > biology exam 2027-01-12
+  > chemistry exam 2027-01-19
+  > 40 min biology revision
+  ok in 1.9 s: Revision
+    card       Exams
+    stat       biology exam: 17 days  until exam
+    stat       biology exam: 17 days
+    stat       chemistry exam: 24 days
+    card       Revision
+    timer      biology revision: 40:00
+
+A poem (run 3)
+  > the tide went out at noon
+  > and took the little boats
+  ok in 0.9 s: left alone
+
+An address and a phone number (run 3)
+  > 14 Harbour Street, flat 3
+  > 0161 496 0000
+  ok in 1.9 s: left alone
+
+Meeting notes (run 3)
+  > talked about the launch with the design team
+  > they want 2 more weeks, probably fine
+  > follow up on thursday
+  ok in 1.0 s: left alone
+
+48 of 48 as expected, 0 of them on the second try; cards took 2.9 s median, 4.3 s at worst.

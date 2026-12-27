@@ -1,0 +1,37 @@
+# A rate for a running timer
+Deep work 25 min
+=> card
+client rate $120/hr
+=> extends
+
+# Another currency, several timers
+40 min logo sketches
+25 min invoices
+=> card
+day job pays €35/hour
+=> extends
+
+# A limit for a total
+Uber $28
+Coffee $14.50
+Sushi $64
+=> card
+budget $200
+=> extends
+
+# After other cards
+Uber $28
+Coffee $14.50
+=> card
+Deep work 25 min
+=> card
+tutoring $45/hr
+=> extends
+
+# Nothing to extend
+bench 60kg 3x10
+squat 80kg 5x5
+=> card
+Dune 5/5
+Neuromancer 4/5
+=> card

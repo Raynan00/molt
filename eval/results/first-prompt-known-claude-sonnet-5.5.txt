@@ -1,0 +1,220 @@
+
+Workout, then timers on the same page (run 1)
+  > bench press - 10 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  > bench press - 12 reps, 3 sets
+  ok in 4.6 s: Lifting
+    card       Lifting
+    stat       Total reps: 98 rep  10 sets
+    timer      Rest: 1:30
+    progress   bench press - 66 reps: 100%
+    progress   squats - 32 reps: 48%
+  > bench press - 10 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  > bench press - 12 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  ok in 1.2 s: left alone
+  > bench press - 10 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  > bench press - 12 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  > 25m deep work
+  > 30 mins gaming
+  ok in 3.3 s: Timers
+    card       Lifting
+    stat       Total reps: 130 rep  14 sets
+    timer      Rest: 1:30
+    progress   bench press - 66 reps: 100%
+    progress   squats - 64 reps: 97%
+    card       Timers
+    timer      deep work: 25:00
+    timer      gaming: 30:00
+
+Lifting with weights (run 1)
+  > bench 60kg 3x10
+  > squat 80kg 5x5
+  > bench 62.5kg 3x8
+  ok in 4.5 s: Lifting
+    card       Lifting
+    stat       Volume: 5,300 kg  3 entries
+    progress   bench - 3,300 kg: 100%
+    progress   squat - 2,000 kg: 61%
+    timer      Rest: 1:30
+
+One block of time (run 1)
+  > 25m deep work
+  ok in 2.9 s: Focus
+    card       Focus
+    timer      deep work: 25:00
+
+Several blocks of time (run 1)
+  > 25m deep work
+  > 30 mins gaming
+  > 15 min walk
+  ok in 3.7 s: Timers
+    card       Timers
+    stat       Planned: 70 min  3 activities
+    timer      deep work - 25 min: 25:00
+    timer      gaming - 30 min: 30:00
+    timer      walk - 15 min: 15:00
+
+Spending in two currencies (run 1)
+  > groceries 28k
+  > uber 4.5k
+  > netflix $12
+  ok in 3.4 s: Spending
+    card       Spending
+    stat       Total: 32,500  2 entries
+    progress   groceries - 28,000: 86%
+    progress   uber - 4,500: 14%
+    stat       Also: $12  1 entry
+    progress   netflix - $12: 100%
+
+Body weight (run 1)
+  > weight 82.4kg
+  > weight 81.9kg
+  > weight 81.2kg
+  ok in 2.8 s: Weight
+    card       Weight
+    stat       Change: -1.2 kg  3 weigh-ins
+    sparkline    82.400000  81.900000  81.200000  
+    stat       Latest: 81.2 kg
+
+Book ratings (run 1)
+  > Dune 5/5
+  > Neuromancer 4/5
+  > Foundation 3/5
+  ok in 4.0 s: Ratings
+    card       Ratings
+    stat       Average: 80%  3 ratings
+    progress   Dune - 5/5: 100%
+    progress   Neuromancer - 4/5: 80%
+    progress   Foundation - 3/5: 60%
+
+Dates (run 1)
+  > flight to tokyo 2027-01-14
+  > dentist 2027-01-05
+  ok in 3.9 s: Countdown
+    card       Countdown
+    stat       dentist: 10 days  next up
+    table        dentist  10 days  | flight to tokyo  19 days  | 
+
+Prose (run 1)
+  > call mum about the weekend, she wanted to know about trains
+  ok in 1.0 s: left alone
+
+A stray number (run 1)
+  > shopping
+  > not sure about 3 of them
+  ok in 1.2 s: left alone
+
+Workout, then timers on the same page (run 2)
+  > bench press - 10 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  > bench press - 12 reps, 3 sets
+  ok in 3.2 s: Lifting
+    card       Lifting
+    stat       Total reps: 98 reps  3 entries
+    progress   bench press - 66 reps: 67%
+    progress   squats - 32 reps: 33%
+    timer      Rest: 1:30
+  > bench press - 10 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  > bench press - 12 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  ok in 1.0 s: left alone
+  > bench press - 10 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  > bench press - 12 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  > 25m deep work
+  > 30 mins gaming
+  ok in 3.2 s: Timers
+    card       Lifting
+    stat       Total reps: 130 reps  4 entries
+    progress   bench press - 66 reps: 51%
+    progress   squats - 64 reps: 49%
+    timer      Rest: 1:30
+    card       Timers
+    timer      deep work: 25:00
+    timer      gaming: 30:00
+
+Lifting with weights (run 2)
+  > bench 60kg 3x10
+  > squat 80kg 5x5
+  > bench 62.5kg 3x8
+  ok in 5.2 s: Lifting
+    card       Lifting
+    stat       Volume: 5,300 kg  3 set groups
+    progress   bench - 3,300 kg: 62%
+    progress   squat - 2,000 kg: 38%
+    table        bench  62.5 kg  | squat  80 kg  | 
+    timer      Rest: 1:30
+
+One block of time (run 2)
+  > 25m deep work
+  ok in 3.5 s: Focus
+    card       Focus
+    timer      deep work: 25:00
+
+Several blocks of time (run 2)
+  > 25m deep work
+  > 30 mins gaming
+  > 15 min walk
+  ok in 3.0 s: Timers
+    card       Timers
+    timer      deep work - 25 min: 25:00
+    timer      gaming - 30 min: 30:00
+    timer      walk - 15 min: 15:00
+
+Spending in two currencies (run 2)
+  > groceries 28k
+  > uber 4.5k
+  > netflix $12
+  ok in 3.2 s: Spending
+    card       Spending
+    stat       Total: 32,500  2 entries
+    progress   groceries - 28,000: 86%
+    progress   uber - 4,500: 14%
+
+Body weight (run 2)
+  > weight 82.4kg
+  > weight 81.9kg
+  > weight 81.2kg
+  ok in 3.1 s: Weight
+    card       Weight
+    stat       Change: -1.2 kg  3 readings
+    sparkline    82.400000  81.900000  81.200000  
+    stat       Latest: 81.2 kg
+    stat       Lowest: 81.2 kg
+
+Book ratings (run 2)
+  > Dune 5/5
+  > Neuromancer 4/5
+  > Foundation 3/5
+  ok in 4.7 s: Ratings
+    card       Ratings
+    stat       Average: 4 / 5  3 ratings
+    progress   Dune - 5/5: 100%
+    progress   Neuromancer - 4/5: 80%
+    progress   Foundation - 3/5: 60%
+    stat       Best: Dune
+
+Dates (run 2)
+  > flight to tokyo 2027-01-14
+  > dentist 2027-01-05
+  ok in 3.3 s: Countdown
+    card       Countdown
+    stat       dentist: 10 days  soonest
+    table        dentist  10 days  | flight to tokyo  19 days  | 
+
+Prose (run 2)
+  > call mum about the weekend, she wanted to know about trains
+  ok in 0.9 s: left alone
+
+A stray number (run 2)
+  > shopping
+  > not sure about 3 of them
+  ok in 1.2 s: left alone
+
+24 of 24 as expected, 0 of them on the second try; cards took 3.4 s median, 5.2 s at worst.

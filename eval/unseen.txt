@@ -1,0 +1,89 @@
+# Baby feeds
+fed 120ml 6:40
+fed 90ml 9:55
+fed 140ml 13:10
+=> card
+
+# Guitar practice
+practised scales 15 min
+practised barre chords 20 min
+practised scales 25 min
+=> card
+
+# Fuel
+filled 38L $61 at 45210 km
+filled 41L $66 at 45780 km
+filled 36L $57 at 46290 km
+=> card
+
+# Freelance hours
+acme 3.5h homepage
+birch 2h invoices
+acme 1.5h bug fixes
+=> card
+
+# Coffee recipes
+ethiopia 18g in 36g out 28s sour
+ethiopia 18g in 38g out 32s better
+ethiopia 18g in 40g out 35s great
+=> card
+
+# Things in the oven
+bread 45 min at 220C
+potatoes 60 min at 200C
+=> card
+
+# Blood pressure
+bp 128/84
+bp 124/82
+bp 121/79
+=> card
+
+# Runs
+ran 5km 27:40
+ran 5km 26:55
+ran 8km 45:10
+=> card
+
+# Card game scores
+sam 45
+priya 60
+sam 30
+priya 25
+=> card
+
+# Seedlings
+tomato 4cm
+basil 2cm
+tomato 7cm
+basil 3cm
+=> card
+
+# Packing
+[ ] passport
+[ ] charger
+[ ] rain jacket
+=> card
+
+# Exam dates, then study time
+biology exam 2027-01-12
+chemistry exam 2027-01-19
+=> card
+40 min biology revision
+=> card
+
+# A poem
+the tide went out at noon
+and took the little boats
+=> none
+
+# An address and a phone number
+14 Harbour Street, flat 3
+0161 496 0000
+=> none
+
+# Meeting notes
+talked about the launch with the design team
+they want 2 more weeks, probably fine
+follow up on thursday
+=> none

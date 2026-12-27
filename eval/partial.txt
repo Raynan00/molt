@@ -1,0 +1,18 @@
+# Lifts
+Bench press 80kg 3x8
+=> card
+Pull ups 3x10
+Rest 90 sec
+=> none
+
+# Fuel
+Shell 42 L $68
+=> card
+BP 35 L
+=> none
+
+# Runs
+Ran 5 km in 27 min
+=> card
+Ran 8 km
+=> none

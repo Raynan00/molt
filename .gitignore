@@ -1,0 +1,7 @@
+build/
+.env
+.env.*
+scripts/demo_beats.md
+demo.openscreen
+demo_final.mp4
+__pycache__/

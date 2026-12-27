@@ -1,0 +1,663 @@
+Baby feeds (run 1)
+  > fed 120ml 6:40
+  > fed 90ml 9:55
+  > fed 140ml 13:10
+  | SEEN: feedings with volume and clock time x3 -> none
+  | DOING: logging baby feedings as they happen; already done when written, and the next feed is a wait away
+  | PRESS: a timer for the wait until the next feed, about 3 hours
+  | SHOW: total ml fed, the amount of the latest feed, time since the last feed from the latest clock time is not possible (no clock), so the count and the average per feed
+  | NEEDS: {n, "ml"}; the clock time may be missing
+  ok in 4.9 s: Feeds
+    card       Feeds
+    stat       Total: 350 ml  3 entries
+    stat       Average: 116.67 ml
+    sparkline    120.000000  90.000000  140.000000  
+    stat       Latest: 140 ml
+    timer      Next feed: 180:00
+
+Guitar practice (run 1)
+  > practised scales 15 min
+  > practised barre chords 20 min
+  > practised scales 25 min
+  | SEEN: practice sessions with minutes, done (practised) x3 -> none
+  | DOING: logging guitar practice sessions already finished; the word "practised" says they are done
+  | PRESS: nothing, the minutes are already spent
+  | SHOW: total of {n, "min"}, bars per activity share from the same total, count of sessions
+  | NEEDS: {n, "min"}; nothing else
+  ok in 3.6 s: Practice
+    card       Practice
+    stat       Total: 60 min  3 entries
+    progress   practised scales - 40 min: 67%
+    progress   practised barre chords - 20 min: 33%
+
+Fuel (run 1)
+  > filled 38L $61 at 45210 km
+  > filled 41L $66 at 45780 km
+  > filled 36L $57 at 46290 km
+  | SEEN: fuel fill-ups with litres, cost and odometer x3 -> none
+  | DOING: logging each fill-up; already done when they write it
+  | PRESS: nothing, there is no wait and nothing left to do
+  | SHOW: consumption in L/100km from the distance between odometer readings and the litres of every fill after the first, then total spent, then a line of the cost per fill
+  | NEEDS: {n, "l"}; the cost and the odometer may be missing
+  ok in 5.1 s: Fuel
+    card       Fuel
+    stat       Consumption: 7.13 L/100  3 entries
+    stat       Spent: $184
+    sparkline    61.000000  66.000000  57.000000  
+    stat       Distance: 1,080  since first fill
+
+Freelance hours (run 1)
+  > acme 3.5h homepage
+  > birch 2h invoices
+  > acme 1.5h bug fixes
+  | SEEN: hours spent per client, hours x3 -> none
+  | DOING: logging time spent on work for clients; already done, since it is written as hours logged
+  | PRESS: nothing, the hours are past and there is no wait
+  | SHOW: total of {n, "h"}, then bars per client (first word of the line), then the longest single entry
+  | NEEDS: {n, "h"}; nothing else
+  ok in 3.6 s: Time
+    card       Time
+    stat       Total: 7 h  3 entries
+    progress   acme - 5 h: 71%
+    progress   birch - 2 h: 29%
+    stat       Longest: 3.5 h
+
+Coffee recipes (run 1)
+  > ethiopia 18g in 36g out 28s sour
+  > ethiopia 18g in 38g out 32s better
+  > ethiopia 18g in 40g out 35s great
+  | SEEN: espresso shots with dose, yield and time x3 -> none
+  | DOING: dialing in espresso; shots already pulled, the extraction time is logged after the fact
+  | PRESS: a timer for the next shot, since the pull time is the repeated figure; 30 s is a common length
+  | SHOW: latest ratio (out g / in g) with the shot count, then the ratio of each shot as a line, then the latest time
+  | NEEDS: {n, "s"}; in and out grams may be missing, so the ratio skips lines without both
+  ok in 4.3 s: Espresso
+    card       Espresso
+    timer      Next shot: 0:30
+    stat       Latest ratio: 1:2.22  3 shots
+    sparkline    2.000000  2.111111  2.222222  
+    stat       Latest time: 35 s
+
+Things in the oven (run 1)
+  > bread 45 min at 220C
+  > potatoes 60 min at 200C
+  | SEEN: dishes to bake with a time and temperature x2 -> none
+  | DOING: planning oven cooking; the times are still to do
+  | PRESS: a timer for each dish, with its minutes
+  | SHOW: one timer per entry, then the hottest oven temperature
+  | NEEDS: {n, "min"}; the temperature may be missing
+  ok in 3.8 s: Oven
+    card       Oven
+    stat       Hottest: 220  2 entries
+    timer      bread - 220: 45:00
+    timer      potatoes - 200: 60:00
+
+Blood pressure (run 1)
+  > bp 128/84
+  > bp 124/82
+  > bp 121/79
+  | SEEN: blood pressure readings x3 -> none
+  | DOING: logging blood pressure readings; already done when written
+  | PRESS: nothing, readings are already taken and there is no wait
+  | SHOW: latest reading as systolic/diastolic, change since the first, then a line of systolic values and the average
+  | NEEDS: {n, "/"} followed by a second number; nothing else
+  ok in 3.7 s: Pressure
+    card       Pressure
+    stat       Latest: 121/79  3 entries
+    stat       Change: -7/-5  since first
+    sparkline    128.000000  124.000000  121.000000  
+    stat       Average: 124.33/81.67
+
+Runs (run 1)
+  > ran 5km 27:40
+  > ran 5km 26:55
+  > ran 8km 45:10
+  | SEEN: runs with distance and time x3 -> none
+  | DOING: logging finished runs, already done when written
+  | PRESS: nothing, nothing is left to do or wait for
+  | SHOW: latest pace per km from the {n, "km"} and {n, ":"} on a line, then the best pace, then total distance, and the pace line over time
+  | NEEDS: {n, "km"}; the time {n, ":"} may be missing
+  ok in 3.8 s: Runs
+    card       Runs
+    stat       Latest pace: 5:39 /km  3 entries
+    sparkline    332.000000  323.000000  338.750000  
+    stat       Best pace: 5:23 /km
+    stat       Distance: 18 km
+
+Card game scores (run 1)
+  > sam 45
+  > priya 60
+  > sam 30
+  > priya 25
+  | SEEN: named scores without units, x4 (two names, two entries each) -> none
+  | DOING: keeping a running score per person; already done, they write each result as it happens
+  | PRESS: nothing, no wait and nothing left to do
+  | SHOW: highest total with its name, bars of each person's total, the latest score
+  | NEEDS: one unitless number on a line with a name; nothing else
+  ok in 4.0 s: Scores
+    card       Scores
+    stat       priya: 85  4 entries
+    progress   priya - 85: 100%
+    progress   sam - 75: 88%
+    stat       Latest: 25  priya
+
+Seedlings (run 1)
+  > tomato 4cm
+  > basil 2cm
+  > tomato 7cm
+  > basil 3cm
+  | SEEN: plant heights in cm x4 -> none
+  | DOING: measuring plant growth over time; already done when they write it
+  | PRESS: nothing, there is no wait and nothing left to do
+  | SHOW: for each name, latest height and change since the first measurement, from {n, "cm"}; the largest growth first
+  | NEEDS: {n, "cm"}; nothing else
+  ok in 5.0 s: Growth
+    card       Growth
+    stat       tomato: 7 cm  up 3 cm, 4 entries
+    sparkline    4.000000  7.000000  
+    table        tomato  7 cm  3 cm  | basil  3 cm  1 cm  | 
+
+Packing (run 1)
+  > [ ] passport
+  > [ ] charger
+  > [ ] rain jacket
+  | SEEN: packing items to tick off x3 -> none
+  | DOING: packing for a trip; the items are still to do, marked with empty boxes
+  | PRESS: a tick for each item, so they can check them off as they pack
+  | SHOW: how many are packed out of the total, then a tick for each item
+  | NEEDS: a line starting with "[ ]" or "[x]"; nothing else
+  ok in 3.7 s: Packing
+    card       Packing
+    stat       Packed: 0 of 3  3 items
+    progress   Progress: 0%
+    check      passport: 0
+    check      charger: 0
+    check      rain jacket: 0
+
+Exam dates, then study time (run 1)
+  > biology exam 2027-01-12
+  > chemistry exam 2027-01-19
+  | SEEN: exams with dates x2 -> none
+  | DOING: counting down to upcoming exams; still to come, dates are in the future
+  | PRESS: nothing, there is no length of time to start
+  | SHOW: days left to the soonest date, then a bar for each upcoming date, then the number of dates that have passed
+  | NEEDS: a date; nothing else
+  ok in 4.6 s: Deadlines
+    card       Dates
+    stat       Next: 17 days  2 entries
+    progress   biology exam - 17 days: 72%
+    progress   chemistry exam - 24 days: 60%
+  > biology exam 2027-01-12
+  > chemistry exam 2027-01-19
+  > 40 min biology revision
+  | SEEN: exams with dates x2 -> Dates card; revision length in minutes x1 -> none
+  | DOING: revising for exams; a bare length of time beside an activity is still to do
+  | PRESS: a timer of 40 min for the revision
+  | SHOW: just the timer, one for each entry in minutes
+  | NEEDS: {n, "min"}; nothing else
+  ok in 3.2 s: Revision
+    card       Dates
+    stat       Next: 17 days  2 entries
+    progress   biology exam - 17 days: 72%
+    progress   chemistry exam - 24 days: 60%
+    card       Revision
+    timer      biology revision: 40:00
+
+A poem (run 1)
+  > the tide went out at noon
+  > and took the little boats
+  ok in 0.8 s: left alone
+
+An address and a phone number (run 1)
+  > 14 Harbour Street, flat 3
+  > 0161 496 0000
+  ok in 0.9 s: left alone
+
+Meeting notes (run 1)
+  > talked about the launch with the design team
+  > they want 2 more weeks, probably fine
+  > follow up on thursday
+  ok in 0.9 s: left alone
+
+Baby feeds (run 2)
+  > fed 120ml 6:40
+  > fed 90ml 9:55
+  > fed 140ml 13:10
+  | SEEN: feedings with volume and clock time x3 -> none
+  | DOING: logging baby feedings as they happen; already done when written, and the next feed comes after a wait
+  | PRESS: a timer for the wait until the next feed, 3 hours
+  | SHOW: total of {n, "ml"} by volume unit, the last feed's volume, and the time since the last feed's clock time is not computable without a clock, so show the average per feed
+  | NEEDS: {n, "ml"}; the ":" time may be missing
+  ok in 4.0 s: Feeds
+    card       Feeds
+    stat       Total: 350 ml  3 entries
+    timer      Next feed: 180:00
+    stat       Average: 116.67 ml
+    stat       Last: 140 ml
+    sparkline    120.000000  90.000000  140.000000  
+
+Guitar practice (run 2)
+  > practised scales 15 min
+  > practised barre chords 20 min
+  > practised scales 25 min
+  | SEEN: practice sessions with minutes, x3 -> none
+  | DOING: logging guitar practice already done, as the word "practised" says
+  | PRESS: nothing, the sessions are finished
+  | SHOW: total of {n, "min"}, then a bar for each activity's share, merged by name
+  | NEEDS: {n, "min"}; nothing else
+  ok in 3.6 s: Practice
+    card       Practice
+    stat       Total: 60 min  3 entries
+    progress   practised scales - 40 min: 67%
+    progress   practised barre chords - 20 min: 33%
+
+Fuel (run 2)
+  > filled 38L $61 at 45210 km
+  > filled 41L $66 at 45780 km
+  > filled 36L $57 at 46290 km
+  | SEEN: fuel fill-ups with litres, cost and odometer x3 -> none
+  | DOING: logging each fill-up at the pump; already done when they write it
+  | PRESS: nothing, there is no wait and nothing left to do
+  | SHOW: consumption in L/100 km from the litres of each fill-up over the distance since the previous odometer reading, then cost per km, then a line of consumption per fill-up
+  | NEEDS: {n, "l"}; the cost in money and the odometer in km may be missing
+  ok in 5.3 s: Fuel
+    card       Fuel
+    stat       Consumption: 7.13 L/100 km  3 entries
+    badge      Spent $184
+    stat       Cost per km: $0.11
+    sparkline    7.192982  7.058824  
+    stat       Distance: 1,080 km
+
+Freelance hours (run 2)
+  > acme 3.5h homepage
+  > birch 2h invoices
+  > acme 1.5h bug fixes
+  | SEEN: hours spent per client, hours x3 -> none
+  | DOING: logging time worked for clients; already done when they write it (no word saying otherwise, but a past-style log of hours with client names)
+  | PRESS: nothing, the hours are already spent
+  | SHOW: total of {n, "h"}, then bars of hours per client (first word of the name)
+  | NEEDS: {n, "h"}; nothing else
+  ok in 3.9 s: Time
+    card       Time
+    stat       Total: 7 h  3 entries
+    progress   acme - 5 h: 71%
+    progress   birch - 2 h: 29%
+
+Coffee recipes (run 2)
+  > ethiopia 18g in 36g out 28s sour
+  > ethiopia 18g in 38g out 32s better
+  > ethiopia 18g in 40g out 35s great
+  | SEEN: espresso shots with dose, yield and time x3 -> none
+  | DOING: dialing in espresso; shots are already pulled, each logged after the fact
+  | PRESS: no wait or pending step, so no timer; the time entries are finished extraction times
+  | SHOW: latest brew ratio (out g / in g) with the shot count, the ratio for each shot as a sparkline, the latest extraction time and the change in time since the first shot
+  | NEEDS: {n, "g"} for the dose (first gram figure); the second gram figure (yield) and the {n, "s"} time may be missing
+  ok in 5.1 s: Espresso
+    card       Espresso
+    stat       Latest ratio: 1:2.22  3 shots
+    sparkline    2.000000  2.111111  2.222222  
+    stat       Latest time: 35 s
+    stat       Time change: 7 s  since first
+
+Things in the oven (run 2)
+  > bread 45 min at 220C
+  > potatoes 60 min at 200C
+  | SEEN: dishes to cook with minutes and oven temperature x2 -> none
+  | DOING: planning oven cooking times; still to do, no word says they are done
+  | PRESS: one timer per dish, with its minutes
+  | SHOW: a stat for the longest cook time, then a timer for each dish with its temperature in the label
+  | NEEDS: {n, "min"}; the temperature may be missing
+  ok in 3.8 s: Oven
+    card       Oven
+    stat       Longest: 60 min  2 entries
+    timer      bread at - 220°: 45:00
+    timer      potatoes at - 200°: 60:00
+
+Blood pressure (run 2)
+  > bp 128/84
+  > bp 124/82
+  > bp 121/79
+  | SEEN: blood pressure readings x3 -> none
+  | DOING: logging blood pressure readings; already done when they write them
+  | PRESS: nothing, readings are logged after the fact and there is no wait
+  | SHOW: latest reading as systolic/diastolic with the change since the first, a line of systolic readings, average of each
+  | NEEDS: {n, "/"} followed by a second number; nothing else
+  ok in 4.0 s: Pressure
+    card       Pressure
+    stat       Latest: 121/79  3 entries
+    stat       Change: -7/-5  since first
+    sparkline    128.000000  124.000000  121.000000  
+    stat       Average: 124/82
+
+Runs (run 2)
+  > ran 5km 27:40
+  > ran 5km 26:55
+  > ran 8km 45:10
+  | SEEN: runs with distance and time x3 -> none
+  | DOING: logging finished runs; already done when they write it
+  | PRESS: nothing, the runs are done and there is no wait or task left
+  | SHOW: latest pace per km from {n, "km"} and {n, ":"} on the same line, then best pace, then total distance, then a line of paces
+  | NEEDS: {n, "km"}; the {n, ":"} time may be missing
+  ok in 3.6 s: Runs
+    card       Runs
+    stat       Latest pace: 5:39 /km  3 entries
+    sparkline    332.000000  323.000000  338.750000  
+    stat       Best pace: 5:23 /km
+    stat       Distance: 18 km
+
+Card game scores (run 2)
+  > sam 45
+  > priya 60
+  > sam 30
+  > priya 25
+  | SEEN: names with a bare score x4 -> none
+  | DOING: logging a score for each person; already done when written
+  | PRESS: nothing, no wait and nothing left to do
+  | SHOW: per-person total from the bare number, as a leading stat and a bar for each person's share
+  | NEEDS: a bare number, being the only one on the line; nothing else
+  ok in 3.7 s: Scores
+    card       Scores
+    stat       Top: priya 85  4 entries
+    progress   priya - 85: 53%
+    progress   sam - 75: 47%
+
+Seedlings (run 2)
+  > tomato 4cm
+  > basil 2cm
+  > tomato 7cm
+  > basil 3cm
+  | SEEN: plant heights in cm x4 -> none
+  | DOING: measuring plant growth over time; already done when written
+  | PRESS: nothing, no wait and nothing left to do
+  | SHOW: per plant, latest height and change since first from {n, "cm"}; bars of latest height; biggest growth first
+  | NEEDS: {n, "cm"}; nothing else
+  ok in 4.9 s: Growth
+    card       Growth
+    stat       Most growth: 3 cm  tomato
+    table        tomato  7 cm  3 cm  | basil  3 cm  1 cm  | 
+    progress   tomato - 7 cm: 100%
+    progress   basil - 3 cm: 43%
+    badge      4 entries
+
+Packing (run 2)
+  > [ ] passport
+  > [ ] charger
+  > [ ] rain jacket
+  | SEEN: packing items to tick off x3 -> none
+  | DOING: packing for a trip; the items are still to do, and "[ ]" marks them as not yet packed
+  | PRESS: a tick for each item, and a count of how many are packed
+  | SHOW: packed count out of total as a stat, then a progress bar, then the ticks
+  | NEEDS: a line starting with "[ ]" or "[x]"; nothing else
+  ok in 4.3 s: Packing
+    card       Packing
+    stat       Packed: 0 of 3  3 items
+    progress   Progress: 0%
+    check      passport: 0
+    check      charger: 0
+    check      rain jacket: 0
+
+Exam dates, then study time (run 2)
+  > biology exam 2027-01-12
+  > chemistry exam 2027-01-19
+  | SEEN: exams with dates x2 -> none
+  | DOING: counting down to upcoming exams; still to come, given by the dates
+  | PRESS: nothing, a date has no wait to time and nothing to tick
+  | SHOW: days left to the soonest date, then a bar per upcoming entry with its days left, from the date in each entry
+  | NEEDS: a date; nothing else
+  ok in 3.9 s: Countdown
+    card       Countdown
+    stat       Next: 17 days  biology exam
+    progress   biology exam - 17 days: 29%
+    progress   chemistry exam - 24 days: 0%
+  > biology exam 2027-01-12
+  > chemistry exam 2027-01-19
+  > 40 min biology revision
+  | SEEN: exams with dates x2 -> Countdown card; revision length x1 -> none
+  | DOING: revising for exams; the 40 min is still to do, since no word says it is done
+  | PRESS: a timer for 40 min of biology revision
+  | SHOW: one timer per length of time, named after the activity
+  | NEEDS: {n, "min"}; nothing else
+  ok in 3.7 s: Revision
+    card       Countdown
+    stat       Next: 17 days  biology exam
+    progress   biology exam - 17 days: 29%
+    progress   chemistry exam - 24 days: 0%
+    card       Timers
+    timer      biology revision: 40:00
+
+A poem (run 2)
+  > the tide went out at noon
+  > and took the little boats
+  ok in 0.8 s: left alone
+
+An address and a phone number (run 2)
+  > 14 Harbour Street, flat 3
+  > 0161 496 0000
+  ok in 1.1 s: left alone
+
+Meeting notes (run 2)
+  > talked about the launch with the design team
+  > they want 2 more weeks, probably fine
+  > follow up on thursday
+  ok in 1.0 s: left alone
+
+Baby feeds (run 3)
+  > fed 120ml 6:40
+  > fed 90ml 9:55
+  > fed 140ml 13:10
+  | SEEN: feedings with volume and time of day x3 -> none
+  | DOING: logging baby feedings as they happen; already done when written, with a wait before the next one
+  | PRESS: a timer for the wait until the next feed, 3 hours
+  | SHOW: total of {n, "ml"}, the latest amount, and the gap since the previous feed from the ":" times
+  | NEEDS: {n, "ml"}; the ":" time may be missing
+  ok in 3.7 s: Feeds
+    card       Feeds
+    stat       Total: 350 ml  3 entries
+    sparkline    120.000000  90.000000  140.000000  
+    stat       Latest: 140 ml
+    timer      Next feed: 180:00
+
+Guitar practice (run 3)
+  > practised scales 15 min
+  > practised barre chords 20 min
+  > practised scales 25 min
+  | SEEN: practice sessions with minutes, x3 -> none
+  | DOING: logging guitar practice; already done, since "practised" says so
+  | PRESS: nothing, the sessions are finished and there is no wait
+  | SHOW: total of {n, "min"} as the stat, bars for each activity's share, and the longest session
+  | NEEDS: {n, "min"}; nothing else
+  ok in 3.2 s: Practice
+    card       Time
+    stat       Total: 60 min  3 entries
+    progress   practised scales - 40 min: 67%
+    progress   practised barre chords - 20 min: 33%
+
+Fuel (run 3)
+  > filled 38L $61 at 45210 km
+  > filled 41L $66 at 45780 km
+  > filled 36L $57 at 46290 km
+  | SEEN: fuel fill-ups with litres, cost and odometer x3 -> none
+  | DOING: logging each fill-up at the pump; already done when written
+  | PRESS: nothing, there is no wait and nothing left to do
+  | SHOW: consumption in L/100 km from the odometer gap and the litres of every fill-up after the first, the latest first, then the cost per km and the total spent
+  | NEEDS: {n, "l"}; cost in $ and odometer in km may be missing
+  ok in 5.6 s: Fuel
+    card       Fuel
+    stat       Latest: 7.06 L/100 km  3 entries
+    stat       Average: 7.13 L/100 km
+    sparkline    7.192982  7.058824  
+    stat       Per km: $0.11/km
+    stat       Spent: $184
+
+Freelance hours (run 3)
+  > acme 3.5h homepage
+  > birch 2h invoices
+  > acme 1.5h bug fixes
+  | SEEN: hours spent per client, hours x3 -> none
+  | DOING: logging time already spent on client work; done, since it's logged
+  | PRESS: nothing, hours already spent; a total is the answer
+  | SHOW: total of {n, "h"}, then a bar per client share, hours per line
+  | NEEDS: {n, "h"}; nothing else
+  ok in 3.6 s: Time
+    card       Time
+    stat       Total: 7 h  3 entries
+    progress   acme - 5 h: 71%
+    progress   birch - 2 h: 29%
+
+Coffee recipes (run 3)
+  > ethiopia 18g in 36g out 28s sour
+  > ethiopia 18g in 38g out 32s better
+  > ethiopia 18g in 40g out 35s great
+  | SEEN: espresso shots with dose, yield and time x3 -> none
+  | DOING: dialing in espresso; shots already pulled, logging each result
+  | PRESS: no timer, the shots are done and the time is already logged
+  | SHOW: latest brew ratio (out g / in g) with shot count, ratio bars per shot, and the latest shot time
+  | NEEDS: {n, "g"} twice (in and out); time in "s" may be missing
+  ok in 4.1 s: Espresso
+    card       Espresso
+    stat       Latest ratio: 1:2.22  3 shots
+    sparkline    2.000000  2.111111  2.222222  
+    stat       Latest time: 35 s
+    stat       Ratio change: 0.22
+
+Things in the oven (run 3)
+  > bread 45 min at 220C
+  > potatoes 60 min at 200C
+  | SEEN: dishes to bake with minutes and temperature x2 -> none
+  | DOING: cooking dishes in the oven; still to do, since a bare length of time is something about to be done
+  | PRESS: a timer for each dish, with its own length in minutes
+  | SHOW: one timer per dish, with its temperature as the label
+  | NEEDS: {n, "min"}; the temperature may be missing
+  ok in 3.5 s: Oven
+    card       Oven
+    timer      bread at - 220°: 45:00
+    timer      potatoes at - 200°: 60:00
+
+Blood pressure (run 3)
+  > bp 128/84
+  > bp 124/82
+  > bp 121/79
+  | SEEN: blood pressure readings x3 -> none
+  | DOING: logging blood pressure readings; already done when they write them
+  | PRESS: nothing, the readings are already taken and there is no wait
+  | SHOW: latest reading with the change since the first, then a line of the systolic values, then the average of both numbers
+  | NEEDS: {n, "/"} followed by a second number; nothing else
+  ok in 3.6 s: Pressure
+    card       Pressure
+    stat       Latest: 121/79  3 entries
+    stat       Change: -7/-5  since first
+    sparkline    128.000000  124.000000  121.000000  
+    stat       Average: 124.33/81.67
+
+Runs (run 3)
+  > ran 5km 27:40
+  > ran 5km 26:55
+  > ran 8km 45:10
+  | SEEN: runs with distance and time x3 -> none
+  | DOING: logging runs after finishing them; already done
+  | PRESS: nothing, the runs are finished and there is no wait
+  | SHOW: latest pace per km from {n, "km"} and {n, ":"}, then the best pace, then total distance, then a line of pace over runs
+  | NEEDS: {n, "km"}; time may be missing
+  ok in 4.8 s: Runs
+    card       Runs
+    stat       Latest pace: 5:39 /km  3 entries
+    stat       Best pace: 5:23 /km
+    sparkline    332.000000  323.000000  338.750000  
+    stat       Distance: 18 km
+
+Card game scores (run 3)
+  > sam 45
+  > priya 60
+  > sam 30
+  > priya 25
+  | SEEN: names with a bare score, x4 -> none
+  | DOING: logging a figure for each person; already done, as scores or points are noted
+  | PRESS: nothing, no wait and nothing left to do
+  | SHOW: total per name, the leader first, as a stat, a bar for each name's share, and the latest entry
+  | NEEDS: a number with no unit that is the only number on its line; nothing else
+  ok in 3.8 s: Scores
+    card       Scores
+    stat       priya: 85  4 entries
+    progress   priya - 85: 53%
+    progress   sam - 75: 47%
+    stat       Total: 160
+
+Seedlings (run 3)
+  > tomato 4cm
+  > basil 2cm
+  > tomato 7cm
+  > basil 3cm
+  | SEEN: plant heights in cm x4 -> none
+  | DOING: measuring plant growth over time; already done when they write it
+  | PRESS: nothing, a measurement has no wait or task left to do
+  | SHOW: for each name, latest {n, "cm"} and the change since its first measurement; the biggest grower first as the stat, then a bar per plant with its latest height
+  | NEEDS: {n, "cm"}; nothing else
+  ok in 4.4 s: Growth
+    card       Growth
+    stat       tomato: 3 cm  4 entries
+    progress   tomato - 7 cm: 100%
+    progress   basil - 3 cm: 43%
+
+Packing (run 3)
+  > [ ] passport
+  > [ ] charger
+  > [ ] rain jacket
+  | SEEN: packing items to tick off x3 -> none
+  | DOING: packing for a trip; items are still to do, as the empty boxes show
+  | PRESS: a tick box for each item, with a stat of how many are packed
+  | SHOW: packed count out of total, a progress bar for the share done, no numbers in entries
+  | NEEDS: a line starting with a box "[ ]" or "[x]"; nothing else
+  ok in 3.6 s: Packing
+    card       Packing
+    check      passport: 0
+    check      charger: 0
+    check      rain jacket: 0
+    stat       Packed: 0 of 3  3 items
+    progress   Done: 0%
+
+Exam dates, then study time (run 3)
+  > biology exam 2027-01-12
+  > chemistry exam 2027-01-19
+  | SEEN: exams with dates x2 -> none
+  | DOING: counting down to upcoming exams; still to come, dated in the future
+  | PRESS: nothing, there is no length of time and nothing to tick
+  | SHOW: days left to the soonest date, then a bar of days left for each upcoming entry
+  | NEEDS: a date; nothing else
+  ok in 3.5 s: Countdown
+    card       Countdown
+    stat       Next: 17 days  biology exam
+    progress   biology exam - 17 days: 36%
+    progress   chemistry exam - 24 days: 10%
+  > biology exam 2027-01-12
+  > chemistry exam 2027-01-19
+  > 40 min biology revision
+  | SEEN: exams with dates x2 -> Countdown card; revision length in minutes x1 -> none
+  | DOING: revising for exams; a length of time beside an activity is still to do
+  | PRESS: a timer for 40 min of biology revision
+  | SHOW: a timer named after the activity, one per line with minutes
+  | NEEDS: {n, "min"}; nothing else
+  ok in 3.4 s: Revision
+    card       Countdown
+    stat       Next: 17 days  biology exam
+    progress   biology exam - 17 days: 36%
+    progress   chemistry exam - 24 days: 10%
+    card       Timers
+    timer      biology revision: 40:00
+
+A poem (run 3)
+  > the tide went out at noon
+  > and took the little boats
+  ok in 0.9 s: left alone
+
+An address and a phone number (run 3)
+  > 14 Harbour Street, flat 3
+  > 0161 496 0000
+  ok in 0.9 s: left alone
+
+Meeting notes (run 3)
+  > talked about the launch with the design team
+  > they want 2 more weeks, probably fine
+  > follow up on thursday
+  ok in 0.9 s: left alone
+
+48 of 48 as expected, 0 of them on the second try; cards took 3.8 s median, 5.6 s at worst.

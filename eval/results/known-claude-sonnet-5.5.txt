@@ -1,0 +1,516 @@
+Workout, then timers on the same page (run 1)
+  > bench press - 10 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  > bench press - 12 reps, 3 sets
+  | SEEN: exercises with reps and sets x3 -> none
+  | DOING: working through a workout; the sets are still to do
+  | PRESS: steps to tap for each exercise's sets, and a rest timer between sets
+  | SHOW: total reps done is unknown until ticked, so show total sets ticked of planned, then steps per exercise
+  | NEEDS: {n, "set"}; the reps may be missing
+  ok in 5.4 s: Workout
+    card       Workout
+    stat       Sets: 10  3 entries
+    timer      Rest: 1:30
+    steps      bench press - 10 reps: 0  3
+    steps      squats - 8 reps: 0  4
+    steps      bench press - 12 reps: 0  3
+    progress   0 of 10 sets done: 0%
+  > bench press - 10 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  > bench press - 12 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  ok in 1.2 s: left alone
+    card       Workout
+    stat       Sets: 14  4 entries
+    timer      Rest: 1:30
+    steps      bench press - 10 reps: 0  3
+    steps      squats - 8 reps: 0  4
+    steps      bench press - 12 reps: 0  3
+    steps      squats - 8 reps: 0  4
+    progress   0 of 14 sets done: 0%
+  > bench press - 10 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  > bench press - 12 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  > 25m deep work
+  > 30 mins gaming
+  | SEEN: exercises with reps and sets x4 -> Workout card; activities with a length of time x2 -> none
+  | DOING: planning two activities, a work block and a gaming session; both still to do (no word says they are done)
+  | PRESS: a timer for each length, 25 min for deep work and 30 min for gaming
+  | SHOW: one timer per time entry, then the total time planned
+  | NEEDS: {n, time unit}; nothing else
+  ok in 4.5 s: Time
+    card       Workout
+    stat       Sets: 14  4 entries
+    timer      Rest: 1:30
+    steps      bench press - 10 reps: 0  3
+    steps      squats - 8 reps: 0  4
+    steps      bench press - 12 reps: 0  3
+    steps      squats - 8 reps: 0  4
+    progress   0 of 14 sets done: 0%
+    card       Time
+    stat       Planned: 55 min  2 entries
+    timer      deep work: 25:00
+    timer      gaming: 30:00
+
+Lifting with weights (run 1)
+  > bench 60kg 3x10
+  > squat 80kg 5x5
+  > bench 62.5kg 3x8
+  | SEEN: lifts with weight and sets x reps x3 -> none
+  | DOING: working through sets in the gym; the sets are still to do
+  | PRESS: a steps row per lift for its sets, and a rest timer between sets
+  | SHOW: the heaviest weight per lift, then the latest and change per lift
+  | NEEDS: {n, "x"}; the weight in kg may be missing
+  ok in 5.6 s: Lifting
+    card       Lifting
+    stat       Sets: 11  3 entries
+    timer      Rest: 1:30
+    steps      bench: 0  3
+    steps      squat: 0  5
+    steps      bench: 0  3
+    table        bench  62.5 kg  +2.5 kg  | squat  80 kg  +0 kg  | 
+
+One block of time (run 1)
+  > 25m deep work
+  | SEEN: deep work with a length of time x1 -> none
+  | DOING: about to do 25 minutes of deep work; still to do, since a bare length of time is something they are about to do
+  | PRESS: a timer for 25 minutes, named after the activity
+  | SHOW: nothing beyond the timer, one for each length of time listed
+  | NEEDS: {n, "m"}; nothing else
+  ok in 4.1 s: Focus
+    card       Focus
+    timer      deep work: 25:00
+
+Several blocks of time (run 1)
+  > 25m deep work
+  > 30 mins gaming
+  > 15 min walk
+  | SEEN: activities with lengths of time x3 -> none
+  | DOING: planning blocks of time to spend; still to do, no word says they are done
+  | PRESS: a timer for each activity, with its own length
+  | SHOW: no stat, only the timers
+  | NEEDS: {n, "min"} time; nothing else
+  ok in 3.8 s: Timers
+    card       Timers
+    timer      deep work: 25:00
+    timer      gaming: 30:00
+    timer      walk: 15:00
+
+Spending in two currencies (run 1)
+  > groceries 28k
+  > uber 4.5k
+  > netflix $12
+  | SEEN: expenses with amounts x3 -> none
+  | DOING: logging what things cost; already spent
+  | PRESS: nothing, no wait and nothing left to do
+  | SHOW: total per currency from {n, unit}, largest first, then bars for each item's share
+  | NEEDS: a money amount (unit "$" or none); nothing else
+  ok in 4.3 s: Spending
+    card       Spending
+    stat       Total: 32,500  2 entries
+    progress   groceries - 28,000: 86%
+    progress   uber - 4,500: 14%
+    stat       Total: $12  1 entry
+
+Body weight (run 1)
+  > weight 82.4kg
+  > weight 81.9kg
+  > weight 81.2kg
+  | SEEN: weight measurements in kg x3 -> none
+  | DOING: logging body weight over time; already measured, not to be summed
+  | PRESS: nothing, there is no wait and nothing left to do
+  | SHOW: latest {n, "kg"} with change since the first, then the line, then the lowest
+  | NEEDS: {n, "kg"}; nothing else
+  ok in 3.1 s: Weight
+    card       Weight
+    stat       Latest: 81.2 kg  3 entries
+    badge      -1.2 kg
+    sparkline    82.400000  81.900000  81.200000  
+    stat       Lowest: 81.2 kg
+
+Book ratings (run 1)
+  > Dune 5/5
+  > Neuromancer 4/5
+  > Foundation 3/5
+  | SEEN: rated items scored out of a maximum x3 -> none
+  | DOING: logging scores for books they have finished; already done
+  | PRESS: nothing, no wait and nothing left to do
+  | SHOW: average score as a percentage of the maximum, a line of the scores, best and lowest
+  | NEEDS: {n, "/"} followed by the maximum; nothing else
+  ok in 4.1 s: Ratings
+    card       Ratings
+    stat       Average: 80%  3 entries
+    sparkline    1.000000  0.800000  0.600000  
+    progress   Share of top score: 80%
+    stat       Best: Dune  100%
+    stat       Lowest: Foundation  60%
+
+Dates (run 1)
+  > flight to tokyo 2027-01-14
+  > dentist 2027-01-05
+  | SEEN: dated events (flight, dentist) x2 -> none
+  | DOING: keeping upcoming appointments and trips; still ahead, shown by their dates
+  | PRESS: nothing, there is no length of time and nothing to tick off
+  | SHOW: days left to the soonest upcoming date, then a bar for each upcoming date's days left, then the count that has already passed
+  | NEEDS: a date; nothing else
+  ok in 3.9 s: Dates
+    card       Dates
+    stat       Next: 10 days  dentist
+    progress   dentist - 10 d: 97%
+    progress   flight to tokyo - 19 d: 95%
+
+Prose (run 1)
+  > call mum about the weekend, she wanted to know about trains
+  ok in 1.6 s: left alone
+
+A stray number (run 1)
+  > shopping
+  > not sure about 3 of them
+  ok in 1.0 s: left alone
+
+Workout, then timers on the same page (run 2)
+  > bench press - 10 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  > bench press - 12 reps, 3 sets
+  | SEEN: exercises with reps and sets x3 -> none
+  | DOING: working through a workout, sets still to do
+  | PRESS: steps per exercise, one pill per set, tapped as each is done
+  | SHOW: total sets done out of all sets, then total reps planned (reps x sets)
+  | NEEDS: {n, "set"}; the reps may be missing
+  ok in 4.8 s: Workout
+    card       Workout
+    stat       Sets done: 0 / 10  3 entries
+    steps      bench press: 0  3
+    steps      squats: 0  4
+    steps      bench press: 0  3
+    stat       Total reps: 98  planned
+  > bench press - 10 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  > bench press - 12 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  ok in 1.3 s: left alone
+    card       Workout
+    stat       Sets done: 0 / 14  4 entries
+    steps      bench press: 0  3
+    steps      squats: 0  4
+    steps      bench press: 0  3
+    steps      squats: 0  4
+    stat       Total reps: 130  planned
+  > bench press - 10 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  > bench press - 12 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  > 25m deep work
+  > 30 mins gaming
+  | SEEN: exercises with reps and sets x4 -> Workout card; activities with a length of time x2 -> none
+  | DOING: planning activities, each with a length of time and still to do
+  | PRESS: a timer for each activity, at the length written
+  | SHOW: one timer per entry; the total planned time first
+  | NEEDS: {n, "m"} or another time unit; nothing else
+  ok in 4.5 s: Timers
+    card       Workout
+    stat       Sets done: 0 / 14  4 entries
+    steps      bench press: 0  3
+    steps      squats: 0  4
+    steps      bench press: 0  3
+    steps      squats: 0  4
+    stat       Total reps: 130  planned
+    card       Timers
+    stat       Planned: 55 min  2 entries
+    timer      deep work: 25:00
+    timer      gaming: 30:00
+
+Lifting with weights (run 2)
+  > bench 60kg 3x10
+  > squat 80kg 5x5
+  > bench 62.5kg 3x8
+  | SEEN: lifts with weight and sets x reps x3 -> none
+  | DOING: working through sets of lifts; still to do, tapping each set as it is finished
+  | PRESS: steps per lift with the set count, plus a rest timer between sets
+  | SHOW: heaviest weight for each lift in kg, the best first, and the number of lifts
+  | NEEDS: {n, "x"} sets; weight in kg may be missing
+  attempt failed: brain.cpp:36:2: error: expected ';'
+    help: add ';' here
+
+  | SEEN: lifts with weight, sets x reps x3 -> none
+  | DOING: working through sets of lifts; still to do
+  | PRESS: steps per lift for its sets, a rest timer between sets
+  | SHOW: total sets as the stat, then the best weight per lift
+  | NEEDS: {n, "x"}; weight may be missing
+  ok in 13.3 s, second try: Lifts
+    card       Lifts
+    stat       Sets: 11  3 entries
+    timer      Rest: 1:30
+    steps      bench: 0  3
+    steps      squat: 0  5
+    steps      bench: 0  3
+    table        squat  80 kg  | bench  62.5 kg  | 
+
+One block of time (run 2)
+  > 25m deep work
+  | SEEN: deep work with a length of time x1 -> none
+  | DOING: about to do a 25 minute block of deep work; still to do
+  | PRESS: a timer for 25 minutes, one for each length of time written down
+  | SHOW: one timer per entry, named after its activity, using {n, "m"}
+  | NEEDS: {n, "m"}; nothing else
+  ok in 3.0 s: Focus
+    card       Focus
+    timer      deep work: 25:00
+
+Several blocks of time (run 2)
+  > 25m deep work
+  > 30 mins gaming
+  > 15 min walk
+  | SEEN: activities with lengths of time x3 -> none
+  | DOING: lining up activities to do, each with a length and none marked as done
+  | PRESS: a timer for each activity at its own length
+  | SHOW: nothing beyond the timers; the lengths are the figures to start
+  | NEEDS: {n, "min"} or any time unit; nothing else
+  ok in 4.0 s: Timers
+    card       Timers
+    timer      deep work: 25:00
+    timer      gaming: 30:00
+    timer      walk: 15:00
+
+Spending in two currencies (run 2)
+  > groceries 28k
+  > uber 4.5k
+  > netflix $12
+  | SEEN: expenses with amounts x3 -> none
+  | DOING: logging what things cost; already spent
+  | PRESS: nothing, no wait and nothing left to do
+  | SHOW: total per currency from {n, unit} with money or no unit, then bars of largest parts
+  | NEEDS: a money amount (a "$" style unit, or a number with no unit alone on its line); nothing else
+  ok in 4.0 s: Spending
+    card       Spending
+    stat       Total: 32,500  2 entries
+    progress   groceries - 28,000: 86%
+    progress   uber - 4,500: 14%
+    stat       Total: $12  1 entry
+    progress   netflix - $12: 100%
+
+Body weight (run 2)
+  > weight 82.4kg
+  > weight 81.9kg
+  > weight 81.2kg
+  | SEEN: weight measurements x3 -> none
+  | DOING: logging body weight over time; already measured
+  | PRESS: nothing, no wait and nothing left to do
+  | SHOW: latest {n, "kg"} with the change since the first, the line over time, the lowest so far
+  | NEEDS: a number measuring weight; nothing else
+  ok in 3.8 s: Weight
+    card       Weight
+    stat       Latest: 81.2 kg  3 entries
+    stat       Change: -1.2 kg  since first
+    sparkline    82.400000  81.900000  81.200000  
+    stat       Lowest: 81.2 kg
+
+Book ratings (run 2)
+  > Dune 5/5
+  > Neuromancer 4/5
+  > Foundation 3/5
+  | SEEN: rated items scored out of a maximum x3 -> none
+  | DOING: rating books they have finished; already done when they write it
+  | PRESS: nothing, ratings are logged after the fact and there is no wait
+  | SHOW: average score as a share of the maximum, bar per entry with its score, best rated first
+  | NEEDS: {n, "/"} followed by the maximum; nothing else
+  ok in 4.8 s: Ratings
+    card       Ratings
+    stat       Average: 4 / 5  3 entries
+    progress   Dune - 5 / 5: 100%
+    progress   Neuromancer - 4 / 5: 80%
+    progress   Foundation - 3 / 5: 60%
+
+Dates (run 2)
+  > flight to tokyo 2027-01-14
+  > dentist 2027-01-05
+  | SEEN: dated appointments/events x2 -> none
+  | DOING: keeping a list of upcoming dated events; still to come
+  | PRESS: nothing, no length of time and nothing to tick off
+  | SHOW: days left to the soonest event, then days left for each event as a bar, using the dates in `<entries>`
+  | NEEDS: a date; nothing else
+  ok in 3.6 s: Upcoming
+    card       Upcoming
+    stat       dentist: 10 days  2 entries
+    progress   dentist - 10 days: 53%
+    progress   flight to tokyo - 19 days: 100%
+
+Prose (run 2)
+  > call mum about the weekend, she wanted to know about trains
+  ok in 1.0 s: left alone
+
+A stray number (run 2)
+  > shopping
+  > not sure about 3 of them
+  ok in 0.9 s: left alone
+
+Workout, then timers on the same page (run 3)
+  > bench press - 10 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  > bench press - 12 reps, 3 sets
+  | SEEN: exercises with reps and sets x3 -> none
+  | DOING: working through a workout; the sets are still to do
+  | PRESS: steps to tap for each exercise's sets, and a rest timer between sets
+  | SHOW: total reps (reps x sets) done so far, then steps per exercise
+  | NEEDS: {n, "set"}; the reps may be missing
+  ok in 3.9 s: Workout
+    card       Workout
+    stat       Reps done: 0  3 exercises
+    timer      Rest: 1:30
+    steps      bench press: 0  3
+    steps      squats: 0  4
+    steps      bench press: 0  3
+  > bench press - 10 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  > bench press - 12 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  ok in 0.9 s: left alone
+    card       Workout
+    stat       Reps done: 0  4 exercises
+    timer      Rest: 1:30
+    steps      bench press: 0  3
+    steps      squats: 0  4
+    steps      bench press: 0  3
+    steps      squats: 0  4
+  > bench press - 10 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  > bench press - 12 reps, 3 sets
+  > squats - 8 reps, 4 sets
+  > 25m deep work
+  > 30 mins gaming
+  | SEEN: exercises with reps and sets x4 -> Workout card; lengths of time for activities x2 -> none
+  | DOING: about to do a 25 minute block of deep work and a 30 minute gaming session; both still to do
+  | PRESS: a timer for each, 25 min and 30 min
+  | SHOW: one timer per activity, then the total time planned
+  | NEEDS: {n, time unit}; nothing else
+  ok in 4.5 s: Time
+    card       Workout
+    stat       Reps done: 0  4 exercises
+    timer      Rest: 1:30
+    steps      bench press: 0  3
+    steps      squats: 0  4
+    steps      bench press: 0  3
+    steps      squats: 0  4
+    card       Time
+    stat       Planned: 55 min  2 entries
+    timer      deep work: 25:00
+    timer      gaming: 30:00
+
+Lifting with weights (run 3)
+  > bench 60kg 3x10
+  > squat 80kg 5x5
+  > bench 62.5kg 3x8
+  | SEEN: lifts with weight and sets x reps x3 -> none
+  | DOING: working through sets of lifts; still to do, tapping each set off as done
+  | PRESS: steps per lift to tap off sets (count from the sets figure), plus a rest timer between sets
+  | SHOW: heaviest weight per lift, with the volume (sets x reps x weight) per unit as the stat
+  | NEEDS: {n, "x"} sets; the reps, weight may be missing
+  ok in 6.0 s: Lifts
+    card       Lifts
+    stat       Volume: 5,300 kg  3 entries
+    table        bench  62.5 kg  | squat  80 kg  | 
+    steps      bench: 0  6
+    steps      squat: 0  5
+    timer      Rest: 1:30
+
+One block of time (run 3)
+  > 25m deep work
+  | SEEN: deep work with a length of time x1 -> none
+  | DOING: about to do 25 minutes of deep work; still to do, since a bare length of time means it has not happened yet
+  | PRESS: a 25 minute timer for the deep work session
+  | SHOW: only the timer, one for each length of time written
+  | NEEDS: {n, "m"}; nothing else
+  ok in 4.1 s: Focus
+    card       Focus
+    timer      deep work: 25:00
+
+Several blocks of time (run 3)
+  > 25m deep work
+  > 30 mins gaming
+  > 15 min walk
+  | SEEN: activities with lengths of time x3 -> none
+  | DOING: planning blocks of time they are about to spend; still to do, no word says done
+  | PRESS: a timer for each activity, with its own length
+  | SHOW: no stat; one timer per entry, named after the activity, in seconds from the minutes written
+  | NEEDS: {n, "min"} of the time kind; nothing else
+  ok in 4.0 s: Timers
+    card       Timers
+    timer      deep work: 25:00
+    timer      gaming: 30:00
+    timer      walk: 15:00
+
+Spending in two currencies (run 3)
+  > groceries 28k
+  > uber 4.5k
+  > netflix $12
+  | SEEN: expenses with amounts x3 -> none
+  | DOING: logging what each thing cost; already spent
+  | PRESS: nothing, no wait and nothing left to do
+  | SHOW: total per currency from {n, unit}, then the largest expense, then bars of each item's share
+  | NEEDS: a money figure, either a "$"-style symbol or no unit alone on the line; nothing else
+  ok in 4.7 s: Spending
+    card       Spending
+    stat       Total: 32,500  2 entries
+    stat       Largest: 28,000  groceries
+    progress   groceries - 28,000: 86%
+    progress   uber - 4,500: 14%
+    stat       Total: $12  1 entry
+
+Body weight (run 3)
+  > weight 82.4kg
+  > weight 81.9kg
+  > weight 81.2kg
+  | SEEN: weight measurements x3 -> none
+  | DOING: logging body weight over time; already measured
+  | PRESS: nothing, no wait and nothing left to do
+  | SHOW: latest weight, change since the first, then the line over time, and the lowest so far, from {n, "kg"}
+  | NEEDS: a weight figure; nothing else
+  ok in 3.2 s: Weight
+    card       Weight
+    stat       Latest: 81.2 kg  3 entries
+    stat       Change: -1.2 kg  since first
+    sparkline    82.400000  81.900000  81.200000  
+    stat       Lowest: 81.2 kg
+
+Book ratings (run 3)
+  > Dune 5/5
+  > Neuromancer 4/5
+  > Foundation 3/5
+  | SEEN: rated items with score out of a maximum x3 -> none
+  | DOING: logging scores for books they have finished; already done
+  | PRESS: nothing, there is no wait and nothing left to do
+  | SHOW: average score as a share of the maximum, then a bar for each item's score, then the best
+  | NEEDS: {n, "/"} followed by a maximum; nothing else
+  ok in 5.4 s: Ratings
+    card       Ratings
+    stat       Average: 4 / 5  3 entries
+    progress   Dune - 5/5: 100%
+    progress   Neuromancer - 4/5: 80%
+    progress   Foundation - 3/5: 60%
+    stat       Best: Dune
+
+Dates (run 3)
+  > flight to tokyo 2027-01-14
+  > dentist 2027-01-05
+  | SEEN: dated events (due dates) x2 -> none
+  | DOING: keeping upcoming dates; still to come, they want to know how many days are left
+  | PRESS: nothing worth pressing, there is no length of time and nothing to tick off
+  | SHOW: days left to the soonest date, then a table of the next dates with days left, from the dates in `<entries>`
+  | NEEDS: a date; nothing else
+  ok in 4.9 s: Dates
+    card       Dates
+    stat       Next: 10 days  dentist
+    table        dentist  10 days  | flight to tokyo  19 days  | 
+    progress   Soonest of 2 upcoming: 53%
+
+Prose (run 3)
+  > call mum about the weekend, she wanted to know about trains
+  ok in 1.1 s: left alone
+
+A stray number (run 3)
+  > shopping
+  > not sure about 3 of them
+  ok in 1.0 s: left alone
+
+36 of 36 as expected, 1 of them on the second try; cards took 4.1 s median, 13.3 s at worst.
