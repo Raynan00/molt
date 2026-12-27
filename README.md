@@ -36,9 +36,11 @@ timers, hourly rates and to-dos, so everything works offline. To let a language 
 
 | Variable | |
 |---|---|
-| `MOLT_API_KEY` | An Anthropic or OpenAI key |
-| `MOLT_MODEL` | Defaults to `claude-opus-5-5` |
+| `MOLT_API_KEY` | An Anthropic, OpenAI or OpenRouter key |
+| `MOLT_MODEL` | The model to use. With an Anthropic key it defaults to `claude-opus-5-5`; otherwise you must set it |
 | `MOLT_BASE_URL` | Any OpenAI-compatible server, such as `http://localhost:11434/v1`. A URL ending in `/messages` is treated as Anthropic's API |
+
+Only OpenRouter has been tested, mostly with Claude Sonnet 5.5.
 
 Put them in a file called `.env` next to this README (git ignores it) and start Desk with `.\tools\desk.ps1`. For OpenRouter:
 
@@ -103,25 +105,29 @@ A new brain goes live only if it:
 
 1. compiles. If it doesn't, the model gets the compiler's errors and one more try;
 2. answers a ping and renders your actual notes within 200 ms;
-3. shows something new. A card that draws nothing for what you typed is refused.
+3. draws something different from the version before it. A card that draws nothing for what you typed is refused.
 
 The old brain runs until then. If a live brain later crashes or stops answering for a second, molt marks it
 unhealthy and returns to the last version that worked. Failed attempts are never shown.
 
-Brains run under seccomp with no file or network access and capped memory. Their source may only include
-`molt/sdk.hpp` and standard headers.
+Brains run under seccomp with no file or network access and capped memory. The compiler is confined too, because it
+reads code a model wrote: Landlock lets it open only itself, the SDK and that brain's own folder. Before that, a small
+filter turns away inline assembly and any directive but an `#include` of `molt/sdk.hpp` or a standard header.
+
+This is a young project and nobody has audited it. Don't rely on it to contain code from someone who means you harm.
 
 ## What the model is told
 
 All of it is in [`prompts/evolve.md`](prompts/evolve.md), plus the SDK header. It describes what makes a card useful
-and has one worked example, a sleep log. It has no instructions for expenses, workouts or any other topic.
+and has one worked example, a sleep log. It mentions money, sets and hourly rates in passing, to explain general rules,
+but has no recipe for an expense card, a workout card or any other.
 
 To check that this holds up, we wrote 12 habits before tuning the first prompt and ran them only once it was finished:
 baby feeds, fuel, card scores, seedlings and so on. With Claude Sonnet 5.5, all 39 times a card was due it got a working
 one on the first try, and the 9 pages of ordinary writing were left alone. The prompt has since been reworked for looking
 while you type. It still gets every card, but one line was changed because of what we saw in those habits, so they are
-no longer a blind test. Not every card is a good one: [`eval`](eval/README.md) has every result, the wrong ones, and a
-comparison of 13 models.
+no longer a blind test. Not every card is a good one: [`eval`](eval/README.md) has every card from
+those runs, the wrong ones included, and a summary comparing 13 models.
 
 ## Writing a brain
 

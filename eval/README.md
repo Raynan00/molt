@@ -79,6 +79,7 @@ any good, so every card is in [`results`](results) to read. What we found readin
 ## Choosing a model (first prompt)
 
 Known habits, 2 runs each, through OpenRouter. One afternoon and one connection, so read the waits as rough.
+Only the Sonnet 5.5 cards from this comparison were kept.
 "Timers" counts the timers drawn; these pages call for at least 12.
 
 | Model | As expected | Second tries | Timers | Median wait | Longest |
