@@ -16,11 +16,15 @@ std::string read_file(const fs::path& path) {
     std::ifstream in(path, std::ios::binary);
     return {std::istreambuf_iterator<char>(in), {}};
 }
-// Through a temporary, so a crash mid-write never leaves half a file.
+// Through a temporary, so a crash or a full disk never leaves half a file.
 void write_file(const fs::path& path, std::string_view data) {
     fs::path temporary = path;
     temporary += ".tmp";
-    std::ofstream(temporary, std::ios::binary).write(data.data(), std::streamsize(data.size()));
+    {
+        std::ofstream out(temporary, std::ios::binary);
+        out.write(data.data(), std::streamsize(data.size()));
+        if (!out.flush()) return;  // keep the old file
+    }
     std::error_code ignored;
     fs::rename(temporary, path, ignored);
 }

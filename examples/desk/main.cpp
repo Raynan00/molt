@@ -375,7 +375,11 @@ void App::load() {
 }
 
 void App::save() {
-    if (save_at_) write_file(settings_.data / "notes.txt", ui_.editor.text());
+    auto retry = [this] {  // both files, in a moment
+        save_at_ = clock_now() + 3;
+        say("Your notes aren't saved", "Desk couldn't write to its folder and will keep trying. Is the disk full?");
+    };
+    if (save_at_ && !write_file(settings_.data / "notes.txt", ui_.editor.text())) return retry();
     save_at_ = 0;
     if (!state_dirty_) return;
     state_dirty_ = false;
@@ -393,7 +397,7 @@ void App::save() {
         out += comma + quote(id) + ": " + numbers;
         comma = ", ";
     }
-    write_file(settings_.data / "state.json", out + "}}\n");
+    if (!write_file(settings_.data / "state.json", out + "}}\n")) { state_dirty_ = true; retry(); }
 }
 
 // ---- The window ----------------------------------------------------------------------------------------
