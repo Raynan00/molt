@@ -164,10 +164,14 @@ Model model_from_environment() {
     if (c.key.find_first_of("\r\n") != c.key.npos) throw std::runtime_error("MOLT_API_KEY contains a line break");
     while (c.url.ends_with('/')) c.url.pop_back();
 
-    c.anthropic = c.url.empty() ? c.key.starts_with("sk-ant") || c.model.empty() || c.model.starts_with("claude")
+    if (c.url.empty() && c.key.starts_with("sk-or-")) c.url = "https://openrouter.ai/api/v1";
+
+    // A key that says whose it is decides, so it never goes to another company.
+    bool not_anthropics = c.key.starts_with("sk-") && !c.key.starts_with("sk-ant");
+    c.anthropic = c.url.empty() ? !not_anthropics && (c.key.starts_with("sk-ant") || c.model.empty() || c.model.starts_with("claude"))
                                 : c.url.contains("anthropic") || c.url.ends_with("/messages");
     if (c.model.empty()) {
-        if (!c.anthropic) throw std::runtime_error("MOLT_MODEL must name a model when MOLT_BASE_URL is set");
+        if (!c.anthropic) throw std::runtime_error("Set MOLT_MODEL to the model to use. Only Anthropic's API has a default");
         c.model = "claude-opus-5-5";
         c.tuned = true;
     }
